@@ -12,6 +12,11 @@ import {
   Clipboard,
   EvCharger,
   HelpCircle,
+  History,
+  CircleFadingArrowUp,
+  Link2,
+  ScanBarcode,
+  Smartphone,
   Home,
   MapPin,
   Receipt,
@@ -40,6 +45,12 @@ export enum MenuSection {
   TRANSACTIONS = 'transactions',
   TARIFFS = 'tariffs',
   PARTNERS = 'partners',
+  // ChargeMAX business pages (data from mg-app-api, see src/lib/client/pages/mg)
+  SN = 'sn',
+  BINDINGS = 'bindings',
+  FIRMWARE = 'firmware',
+  APP_USERS = 'app-users',
+  OP_LOG = 'op-log',
 }
 
 export interface MainMenuProps {
@@ -55,7 +66,7 @@ interface MenuItem {
 }
 
 // Sidebar groups, in display order.
-const MENU_GROUPS = ['monitoring', 'devices', 'business', 'roaming'] as const;
+const MENU_GROUPS = ['monitoring', 'devices', 'chargemax', 'business', 'roaming'] as const;
 type MenuGroup = (typeof MENU_GROUPS)[number];
 
 export const MainMenu = ({ activeSection }: MainMenuProps) => {
@@ -116,6 +127,37 @@ export const MainMenu = ({ activeSection }: MainMenuProps) => {
       resource: ResourceType.AUTHORIZATIONS,
       label: translate('Authorizations.Authorizations'),
       icon: <Clipboard className={sidebarIconSize} />,
+    },
+    // ChargeMAX business
+    {
+      key: `/${MenuSection.SN}`,
+      group: 'chargemax',
+      label: translate('MG.menu.sn'),
+      icon: <ScanBarcode className={sidebarIconSize} />,
+    },
+    {
+      key: `/${MenuSection.BINDINGS}`,
+      group: 'chargemax',
+      label: translate('MG.menu.bindings'),
+      icon: <Link2 className={sidebarIconSize} />,
+    },
+    {
+      key: `/${MenuSection.FIRMWARE}`,
+      group: 'chargemax',
+      label: translate('MG.menu.firmware'),
+      icon: <CircleFadingArrowUp className={sidebarIconSize} />,
+    },
+    {
+      key: `/${MenuSection.APP_USERS}`,
+      group: 'chargemax',
+      label: translate('MG.menu.appUsers'),
+      icon: <Smartphone className={sidebarIconSize} />,
+    },
+    {
+      key: `/${MenuSection.OP_LOG}`,
+      group: 'chargemax',
+      label: translate('MG.menu.opLog'),
+      icon: <History className={sidebarIconSize} />,
     },
     // Business
     {
