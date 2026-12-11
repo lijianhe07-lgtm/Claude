@@ -4,7 +4,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { MainMenu, MenuSection } from '@lib/client/components/main-menu/main-menu';
+import {
+  MainMenu,
+  MenuSection,
+  SIDEBAR_NARROW_QUERY,
+} from '@lib/client/components/main-menu/main-menu';
+import { cn } from '@lib/utils/cn';
 import { ConnectionModal } from '@lib/client/components/modals/shared/connection-modal/connection-modal';
 import AppModal from '@lib/client/components/modals';
 import { useIsAuthenticated, useTranslate, useGetIdentity } from '@refinedev/core';
@@ -29,6 +34,12 @@ export default function AuthenticatedLayout({
   const router = useRouter();
   const translate = useTranslate();
   const [showFirstLoginModal, setShowFirstLoginModal] = useState(false);
+  // The sidebar is expanded by default on every visit (the state is deliberately not persisted).
+  // Only narrow screens start collapsed, because there the expanded sidebar covers the page.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia(SIDEBAR_NARROW_QUERY).matches) setSidebarCollapsed(true);
+  }, []);
 
   const { data, isLoading } = useIsAuthenticated();
   const { data: identity } = useGetIdentity<KeycloakUserIdentity>();
@@ -91,8 +102,17 @@ export default function AuthenticatedLayout({
 
   return (
     <div className="relative">
-      <div className="min-h-screen ml-20 bg-cover bg-[url(/gradient.svg)] dark:bg-[url(/gradient-dark.svg)]">
-        <MainMenu activeSection={activeSection as MenuSection} />
+      <div
+        className={cn(
+          'min-h-screen ml-20 transition-[margin] duration-300 bg-cover bg-[url(/gradient.svg)] dark:bg-[url(/gradient-dark.svg)]',
+          !sidebarCollapsed && 'lg:ml-[272px]',
+        )}
+      >
+        <MainMenu
+          activeSection={activeSection as MenuSection}
+          collapsed={sidebarCollapsed}
+          onCollapsedChange={setSidebarCollapsed}
+        />
         <div className="flex flex-col min-w-0">
           <AppModal />
           <main className={`content-container ${routeClassName}`}>

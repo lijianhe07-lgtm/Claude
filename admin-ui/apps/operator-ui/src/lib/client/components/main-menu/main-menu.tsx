@@ -55,7 +55,13 @@ export enum MenuSection {
 
 export interface MainMenuProps {
   activeSection: MenuSection;
+  /** Sidebar state is owned by the layout so the page content can make room for the expanded sidebar. */
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
 }
+
+/** Below this width the expanded sidebar overlays the page (and closes on an outside click) instead of pushing it. */
+export const SIDEBAR_NARROW_QUERY = '(max-width: 1023px)';
 
 interface MenuItem {
   key: string;
@@ -69,21 +75,23 @@ interface MenuItem {
 const MENU_GROUPS = ['monitoring', 'devices', 'chargemax', 'business', 'roaming'] as const;
 type MenuGroup = (typeof MENU_GROUPS)[number];
 
-export const MainMenu = ({ activeSection }: MainMenuProps) => {
-  const [collapsed, setCollapsed] = useState(true);
+export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMenuProps) => {
+  const setCollapsed = onCollapsedChange;
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const translate = useTranslate();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      // Wide screens: the sidebar stays open until the user collapses it. Narrow screens: it overlays the page, so close it.
+      if (!window.matchMedia(SIDEBAR_NARROW_QUERY).matches) return;
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setCollapsed(true);
+        onCollapsedChange(true);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [onCollapsedChange]);
 
   const allMenuItems: MenuItem[] = [
     // Monitoring
