@@ -310,6 +310,7 @@
     "groups": {
       "monitoring": "运行监控",
       "devices": "设备管理",
+      "chargemax": "ChargeMAX 业务",
       "business": "业务管理",
       "roaming": "漫游互联"
     },

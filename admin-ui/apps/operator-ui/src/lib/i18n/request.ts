@@ -18,6 +18,7 @@ const messageFilenames = [
   'transactions',
   'tenantPartners',
   'overview',
+  'mg',
 ];
 
 export default getRequestConfig(async () => {
