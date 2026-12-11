@@ -68,7 +68,7 @@ export const ChargingStationDetail: React.FC<ChargingStationDetailProps> = ({ pa
     >
       <div className={`${pageMargin} ${pageFlex}`}>
         <ChargingStationDetailCard id={id} imageUrl={imageUrl} />
-        <ChargingStationDetailTabsCard id={id} />
+        <ChargingStationDetailTabsCard id={id} ocppConnectionName={ocppConnectionName} />
       </div>
     </CanAccess>
   );

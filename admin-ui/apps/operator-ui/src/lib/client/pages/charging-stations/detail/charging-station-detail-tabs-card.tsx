@@ -26,6 +26,7 @@ import {
 import { cardTabsStyle } from '@lib/client/styles/card';
 import { useColumnPreferences } from '@lib/client/hooks/use-column-preferences';
 import { useQueryState } from 'nuqs';
+import { StationManage } from '@lib/client/pages/mg/station-manage';
 
 enum ChargingStationDetailTabType {
   evses = 'evses',
@@ -34,9 +35,16 @@ enum ChargingStationDetailTabType {
   transactions = 'transactions',
   aggregated = 'aggregated',
   networkProfiles = 'networkProfiles',
+  manage = 'manage', // ChargeMAX: bound users, OCPP 1.6 configuration, delete
 }
 
-export const ChargingStationDetailTabsCard = ({ id }: { id: number }) => {
+export const ChargingStationDetailTabsCard = ({
+  id,
+  ocppConnectionName,
+}: {
+  id: number;
+  ocppConnectionName?: string;
+}) => {
   const translate = useTranslate();
 
   const { renderedVisibleColumns } = useColumnPreferences(
@@ -79,6 +87,11 @@ export const ChargingStationDetailTabsCard = ({ id }: { id: number }) => {
             <TabsTrigger value={ChargingStationDetailTabType.networkProfiles}>
               {translate('ChargingStations.tabs.networkProfiles')}
             </TabsTrigger>
+            {ocppConnectionName && (
+              <TabsTrigger value={ChargingStationDetailTabType.manage}>
+                {translate('MG.station.tab')}
+              </TabsTrigger>
+            )}
           </TabsList>
 
           <TabsContent value={ChargingStationDetailTabType.evses} className={cardTabsStyle}>
@@ -162,6 +175,12 @@ export const ChargingStationDetailTabsCard = ({ id }: { id: number }) => {
               <NetworkProfilesTab id={id} />
             </CanAccess>
           </TabsContent>
+
+          {ocppConnectionName && (
+            <TabsContent value={ChargingStationDetailTabType.manage} className={cardTabsStyle}>
+              <StationManage sn={decodeURIComponent(ocppConnectionName)} />
+            </TabsContent>
+          )}
         </Tabs>
       </CardContent>
     </Card>
