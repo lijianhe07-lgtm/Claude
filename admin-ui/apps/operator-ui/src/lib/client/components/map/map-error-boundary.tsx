@@ -19,8 +19,8 @@ interface MapErrorBoundaryState {
 }
 
 /**
- * Isolates the Google Maps subtree so a render/commit-time exception in the
- * maps SDK cannot escalate to Next.js's global error page.
+ * Isolates the map subtree so a render/commit-time exception in the
+ * map library cannot escalate to Next.js's global error page.
  */
 export class MapErrorBoundary extends React.Component<
   MapErrorBoundaryProps,

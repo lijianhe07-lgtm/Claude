@@ -6,10 +6,10 @@ import { type AuthProviderType, AuthProviderTypeEnum } from '@lib/providers/auth
 
 const getConfig: () => {
   appName: string;
-  googleMapsApiKey: string;
-  googleMapsAddressApiKey: string;
-  googleMapsLocationPickerMapId?: string;
-  googleMapsOverviewMapId?: string;
+  amazonLocationApiKey: string; // Amazon Location API key (Maps GetTile + Places Autocomplete/GetPlace). Server-side env; handed to signed-in users only.
+  amazonLocationRegion: string;
+  amazonLocationMapStyle: string; // Standard | Monochrome | Hybrid | Satellite
+  amazonLocationReferer?: string; // Referer sent on server-side Places calls so a referer-restricted key works. Defaults to NEXTAUTH_URL.
   defaultMapCenterLatitude: number;
   defaultMapCenterLongitude: number;
   hasuraAdminSecret?: string; // Not recommended for use in production; use your authProvider instead.
@@ -48,13 +48,10 @@ const getConfig: () => {
   return {
     appName: process.env.NEXT_PUBLIC_APP_NAME || 'ChargeMAX',
     bannerMessage: process.env.NEXT_PUBLIC_BANNER_MESSAGE,
-    googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY || 'YOUR_GOOGLE_MAPS_API_KEY',
-    googleMapsAddressApiKey:
-      process.env.GOOGLE_MAPS_ADDRESS_API_KEY || 'YOUR_GOOGLE_MAPS_ADDRESS_API_KEY',
-    googleMapsLocationPickerMapId:
-      process.env.NEXT_PUBLIC_GOOGLE_MAPS_LOCATION_PICKER_MAP_ID || 'location-picker-map-id',
-    googleMapsOverviewMapId:
-      process.env.NEXT_PUBLIC_GOOGLE_MAPS_OVERVIEW_MAP_ID || 'overview-map-id',
+    amazonLocationApiKey: process.env.AMAZON_LOCATION_API_KEY || '',
+    amazonLocationRegion: process.env.AMAZON_LOCATION_REGION || 'eu-central-1',
+    amazonLocationMapStyle: process.env.AMAZON_LOCATION_MAP_STYLE || 'Standard',
+    amazonLocationReferer: process.env.AMAZON_LOCATION_REFERER || process.env.NEXTAUTH_URL,
     defaultMapCenterLatitude: process.env.NEXT_PUBLIC_DEFAULT_MAP_CENTER_LATITUDE
       ? parseFloat(process.env.NEXT_PUBLIC_DEFAULT_MAP_CENTER_LATITUDE)
       : 39.833333, // Approximate center of contiguous USA

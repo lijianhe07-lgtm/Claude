@@ -5,42 +5,41 @@
 
 import React, { useCallback } from 'react';
 import type { LocationDto } from '@citrineos/types';
-import type { Marker } from '@googlemaps/markerclusterer';
-import { AdvancedMarker } from '@vis.gl/react-google-maps';
+import { Marker } from 'react-map-gl/maplibre';
 import { MarkerIconCircle } from '@lib/client/components/map/marker-icons';
 
 export const MapMarkerV2 = ({
   location,
   onClickAction,
-  setMarkerRefAction,
 }: {
   location: LocationDto;
   onClickAction: (location: LocationDto) => void;
-  setMarkerRefAction: (marker: Marker | null, id: number) => void;
 }) => {
-  const handleClick = useCallback(() => onClickAction(location), [onClickAction, location]);
-  const ref = useCallback(
-    (marker: google.maps.marker.AdvancedMarkerElement) =>
-      setMarkerRefAction(marker, location.id ?? 0),
-    [setMarkerRefAction, location.id],
+  const handleClick = useCallback(
+    (e: { originalEvent: MouseEvent }) => {
+      // Keep the map's own click handler (which closes the popup) from firing.
+      e.originalEvent.stopPropagation();
+      onClickAction(location);
+    },
+    [onClickAction, location],
   );
 
   return (
-    <AdvancedMarker
-      position={{
-        lat: location.coordinates.coordinates[1]!,
-        lng: location.coordinates.coordinates[0]!,
-      }}
-      ref={ref}
+    <Marker
+      latitude={location.coordinates.coordinates[1]!}
+      longitude={location.coordinates.coordinates[0]!}
+      anchor="center"
       onClick={handleClick}
     >
-      <MarkerIconCircle
-        fillColor="var(--primary)"
-        style={{
-          width: '40px',
-          height: '40px',
-        }}
-      />
-    </AdvancedMarker>
+      <div className="cursor-pointer" data-testid={`map-marker-${location.id}`}>
+        <MarkerIconCircle
+          fillColor="var(--primary)"
+          style={{
+            width: '40px',
+            height: '40px',
+          }}
+        />
+      </div>
+    </Marker>
   );
 };

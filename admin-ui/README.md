@@ -27,6 +27,17 @@
 | `NEXT_PUBLIC_HIDDEN_MENUS` | `partners` | 逗号分隔，要隐藏的侧边栏菜单 |
 | `NEXT_PUBLIC_LOGO_URL` | `/logo-collapsed.svg` | 侧边栏收起时的图标 |
 
+地图和地址补全使用 Amazon Location Service（MapLibre GL 渲染），不再使用 Google Maps。这几个变量在运行时读取，改动后重启容器即可，不需要重新构建：
+
+| 变量 | 默认值 | 作用 |
+| --- | --- | --- |
+| `AMAZON_LOCATION_API_KEY` | 空 | Amazon Location API key。留空时地图位置显示“地图未配置”，地址补全不可用 |
+| `AMAZON_LOCATION_REGION` | `eu-central-1` | key 所在区域 |
+| `AMAZON_LOCATION_MAP_STYLE` | `Standard` | 地图样式：`Standard` / `Monochrome` / `Hybrid` / `Satellite` |
+| `AMAZON_LOCATION_REFERER` | `NEXTAUTH_URL` 的值 | 服务端调用地址补全时带的 Referer，要落在 key 的 Referer 白名单内 |
+
+key 只需要 `geo-maps:GetTile`、`geo-places:Autocomplete`、`geo-places:GetPlace` 三个动作，并应限制 Referer 为后台域名。key 会下发给已登录的浏览器，不要写进 git。
+
 其余变量（Hasura 地址、Core 地址、管理员账号等）与上游一致，见 `apps/operator-ui/.env.local` 和 `apps/operator-ui/README.MD`。
 `NEXT_PUBLIC_*` 变量在构建时写入前端，改动后需要重新构建镜像。
 `.env.local` 里的密码和密钥是上游的本地开发默认值，生产环境必须全部替换。

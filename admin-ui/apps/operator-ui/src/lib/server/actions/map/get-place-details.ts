@@ -3,43 +3,33 @@
 // SPDX-License-Identifier: Apache-2.0
 'use server';
 
-import config from '@lib/utils/config';
 import { authedAction, type ActionResult } from '@lib/utils/action-guard';
+import { amazonPlacesFetch } from '@lib/server/actions/map/amazon-location';
 
 export interface PlaceDetailsResponse {
   id: string;
-  displayName: {
-    text: string;
-    languageCode: string;
-  };
   formattedAddress: string;
-  addressComponents: Array<{
-    longText: string;
-    shortText: string;
-    types: string[];
-    languageCode?: string;
-  }>;
+  /** Street line as locally formatted, e.g. "Alexanderplatz 1" or "1600 Amphitheatre Pkwy". */
+  streetAddress: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  /** ISO 3166-1 alpha-2 */
+  countryCode: string;
+  countryName: string;
   location: {
     latitude: number;
     longitude: number;
   };
-  plusCode?: {
-    globalCode: string;
-    compoundCode?: string;
-  };
-  types?: string[];
 }
 
-// Google Place IDs are always alphanumeric with limited punctuation.
+// Amazon Location place IDs are opaque URL-safe base64-like strings.
 // Reject anything that doesn't match before it touches the URL.
-const PLACE_ID_REGEX = /^[A-Za-z0-9_-]{10,250}$/;
-
-// Session tokens are UUIDs
-const SESSION_TOKEN_REGEX = /^[0-9a-f-]{36}$/i;
+const PLACE_ID_REGEX = /^[A-Za-z0-9_=-]{1,500}$/;
 
 export async function getPlaceDetails(
   placeId: string,
-  sessionToken?: string,
+  _sessionToken?: string,
 ): Promise<ActionResult<PlaceDetailsResponse>> {
   return authedAction(async (_session) => {
     if (!placeId) {
@@ -50,25 +40,10 @@ export async function getPlaceDetails(
       throw new Error('Invalid place ID');
     }
 
-    if (sessionToken !== undefined && !SESSION_TOKEN_REGEX.test(sessionToken)) {
-      throw new Error('Invalid session token');
-    }
-
-    const url = new URL(`https://places.googleapis.com/v1/places/${placeId}`);
-    if (sessionToken) {
-      url.searchParams.set('sessionToken', sessionToken);
-    }
-
     let response: Response;
     try {
-      response = await fetch(url.toString(), {
+      response = await amazonPlacesFetch(`place/${encodeURIComponent(placeId)}`, {
         method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Goog-Api-Key': config.googleMapsAddressApiKey!,
-          'X-Goog-FieldMask':
-            'id,displayName,formattedAddress,addressComponents,location,plusCode,types',
-        },
       });
     } catch (err) {
       console.error('Network error fetching place details:', err);
@@ -76,11 +51,40 @@ export async function getPlaceDetails(
     }
 
     if (!response.ok) {
-      console.error('Google Places API error:', response.status, await response.text());
+      console.error('Amazon Location Places error:', response.status, await response.text());
       throw new Error('Failed to fetch place details');
     }
 
     const data = await response.json();
-    return data as PlaceDetailsResponse;
+    const address = data.Address ?? {};
+    const position: [number, number] | undefined = data.Position;
+
+    if (!position || position.length < 2) {
+      throw new Error('Place has no coordinates');
+    }
+
+    const label: string = address.Label || data.Title || '';
+    const street: string = address.Street || '';
+    const number: string = address.AddressNumber || '';
+    // The first segment of the label carries the locally correct ordering of
+    // street and house number; fall back to "street number" if it is not a street line.
+    const labelFirst = label.split(',')[0]?.trim() ?? '';
+    const streetAddress =
+      street && labelFirst.includes(street) ? labelFirst : `${street} ${number}`.trim();
+
+    return {
+      id: data.PlaceId,
+      formattedAddress: label,
+      streetAddress,
+      city: address.Locality || address.District || address.SubRegion?.Name || '',
+      state: address.Region?.Name || address.SubRegion?.Name || '',
+      postalCode: address.PostalCode || '',
+      countryCode: address.Country?.Code2 || '',
+      countryName: address.Country?.Name || '',
+      location: {
+        latitude: position[1],
+        longitude: position[0],
+      },
+    };
   });
 }

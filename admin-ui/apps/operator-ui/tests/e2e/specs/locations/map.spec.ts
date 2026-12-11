@@ -5,12 +5,12 @@
 import { test, expect } from '../../fixtures';
 import { LocationsListPage } from '../../pages/locations/list-page';
 import { LocationDetailPage } from '../../pages/locations/detail-page';
-import { blockGoogleMaps } from '../../utils/route-overrides';
+import { blockMapRequests } from '../../utils/route-overrides';
 
 test.use({ storageState: 'playwright/.auth/admin.json' });
 
 test.beforeEach(async ({ page }) => {
-  await blockGoogleMaps(page);
+  await blockMapRequests(page);
 });
 
 test.describe('locations › map', () => {

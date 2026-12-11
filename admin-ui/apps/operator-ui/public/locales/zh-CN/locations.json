@@ -73,7 +73,8 @@
       "online": "在线",
       "partial": "部分在线",
       "offline": "离线",
-      "noChargers": "没有充电桩。"
+      "noChargers": "没有充电桩。",
+      "notConfigured": "地图未配置。"
     }
   }
 }
