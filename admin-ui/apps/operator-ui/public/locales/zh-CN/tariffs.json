@@ -1,0 +1,41 @@
+{
+  "Tariffs": {
+    "Tariffs": "资费管理",
+    "tariff": "资费",
+    "noDataFound": "未找到 ID 为 {id} 的资费。",
+    "columns": {
+      "id": "ID",
+      "currency": "币种",
+      "pricePerKwh": "单价 / kWh",
+      "pricePerMin": "单价 / 分钟",
+      "pricePerSession": "单价 / 次"
+    },
+    "fields": {
+      "currency": "币种（3 位字母代码）",
+      "pricePerKwh": "每 kWh 价格",
+      "pricePerMin": "每分钟价格",
+      "pricePerSession": "每次充电价格",
+      "authorizationAmount": "预授权金额",
+      "paymentFee": "支付手续费",
+      "taxRate": "税率（%）",
+      "tariffAltText": "资费说明文字（JSON）"
+    },
+    "placeholders": {
+      "currency": "例如 USD",
+      "tariffAltText": "'{ \"en\": \"Standard tariff\", \"de\": \"Standardtarif\" '}"
+    },
+    "detail": {
+      "currency": "币种",
+      "pricePerKwh": "单价 / kWh",
+      "pricePerMin": "单价 / 分钟",
+      "pricePerSession": "单价 / 次",
+      "authorizationAmount": "预授权金额",
+      "paymentFee": "支付手续费",
+      "taxRate": "税率（%）",
+      "tariffAltText": "资费说明文字"
+    },
+    "validation": {
+      "currencyCode": "请输入 3 位字母币种代码，例如 CAD"
+    }
+  }
+}

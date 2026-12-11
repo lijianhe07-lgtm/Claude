@@ -6,12 +6,15 @@ import type { CrudFilter } from '@refinedev/core';
 import { ResourceType } from '@lib/utils/access-types';
 
 export const I18N_COOKIE_NAME = 'NEXT_LOCALE';
-export const DEFAULT_LOCALE = 'en';
-
 export const LOCALES = [
+  { value: 'zh-CN', label: '简体中文' },
   { value: 'en', label: 'English' },
   { value: 'pt-BR', label: 'Português (Brasil)' },
 ];
+
+const envLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE;
+export const DEFAULT_LOCALE =
+  envLocale && LOCALES.some((l) => l.value === envLocale) ? envLocale : 'zh-CN';
 
 export const NEW_IDENTIFIER = 'new';
 

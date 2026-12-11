@@ -29,6 +29,7 @@ import { LogoutButton } from '@lib/client/components/logout-button';
 import { useTranslate } from '@refinedev/core';
 import { ActionType, ResourceType } from '@lib/utils/access-types';
 import { useCanAccessList } from '@lib/client/hooks/use-can-access-list';
+import config from '@lib/utils/config';
 
 export enum MenuSection {
   OVERVIEW = 'overview',
@@ -50,7 +51,12 @@ interface MenuItem {
   label: string;
   icon: React.ReactNode;
   resource?: ResourceType;
+  group: MenuGroup;
 }
+
+// Sidebar groups, in display order.
+const MENU_GROUPS = ['monitoring', 'devices', 'business', 'roaming'] as const;
+type MenuGroup = (typeof MENU_GROUPS)[number];
 
 export const MainMenu = ({ activeSection }: MainMenuProps) => {
   const [collapsed, setCollapsed] = useState(true);
@@ -69,53 +75,65 @@ export const MainMenu = ({ activeSection }: MainMenuProps) => {
   }, []);
 
   const allMenuItems: MenuItem[] = [
+    // Monitoring
     {
       key: `/${MenuSection.OVERVIEW}`,
+      group: 'monitoring',
       label: translate('menu.overview'),
       icon: <Home className={sidebarIconSize} />,
     },
     {
-      key: `/${MenuSection.LOCATIONS}`,
-      resource: ResourceType.LOCATIONS,
-      label: translate('Locations.Locations'),
-      icon: <MapPin className={sidebarIconSize} />,
+      key: `/${MenuSection.NETWORK_ALERTS}`,
+      group: 'monitoring',
+      label: translate('NetworkAlerts.NetworkAlerts'),
+      icon: <TriangleAlert className={sidebarIconSize} />,
     },
     {
+      key: `/${MenuSection.TRANSACTIONS}`,
+      group: 'monitoring',
+      resource: ResourceType.TRANSACTIONS,
+      label: translate('Transactions.Transactions'),
+      icon: <ArrowLeftRight className={sidebarIconSize} />,
+    },
+    // Devices
+    {
       key: `/${MenuSection.CHARGING_STATIONS}`,
+      group: 'devices',
       resource: ResourceType.CHARGING_STATIONS,
       label: translate('ChargingStations.ChargingStations'),
       icon: <EvCharger className={sidebarIconSize} />,
     },
     {
-      key: `/${MenuSection.NETWORK_ALERTS}`,
-      label: translate('NetworkAlerts.NetworkAlerts'),
-      icon: <TriangleAlert className={sidebarIconSize} />,
+      key: `/${MenuSection.LOCATIONS}`,
+      group: 'devices',
+      resource: ResourceType.LOCATIONS,
+      label: translate('Locations.Locations'),
+      icon: <MapPin className={sidebarIconSize} />,
     },
     {
       key: `/${MenuSection.AUTHORIZATIONS}`,
+      group: 'devices',
       resource: ResourceType.AUTHORIZATIONS,
       label: translate('Authorizations.Authorizations'),
       icon: <Clipboard className={sidebarIconSize} />,
     },
-    {
-      key: `/${MenuSection.TRANSACTIONS}`,
-      resource: ResourceType.TRANSACTIONS,
-      label: translate('Transactions.Transactions'),
-      icon: <ArrowLeftRight className={sidebarIconSize} />,
-    },
+    // Business
     {
       key: `/${MenuSection.TARIFFS}`,
+      group: 'business',
       resource: ResourceType.TARIFFS,
       label: translate('Tariffs.Tariffs'),
       icon: <Receipt className={sidebarIconSize} />,
     },
+    // Roaming (OCPI)
     {
       key: `/${MenuSection.PARTNERS}`,
+      group: 'roaming',
       resource: ResourceType.PARTNERS,
       label: translate('TenantPartners.TenantPartners'),
       icon: <Users className={sidebarIconSize} />,
     },
-  ];
+  ].filter((item) => !config.hiddenMenus.includes(item.key.slice(1))) as MenuItem[];
 
   const { items: mainMenuItems, isResolved: menuResolved } = useCanAccessList(
     allMenuItems,
@@ -138,31 +156,46 @@ export const MainMenu = ({ activeSection }: MainMenuProps) => {
 
         {/* Main Navigation */}
         <nav className="flex-1 overflow-y-auto py-2">
-          <ul className="space-y-1 px-3">
-            {menuResolved &&
-              mainMenuItems.map((item) => {
-                const isActive = `/${activeSection}` === item.key;
-                return (
-                  <li key={item.key}>
-                    <Link
-                      href={item.key}
-                      className={cn(
-                        'flex items-center gap-3 px-3 py-3 rounded-md transition-colors text-sm',
-                        'hover:bg-accent hover:text-accent-foreground',
-                        isActive
-                          ? 'bg-accent text-accent-foreground font-medium'
-                          : 'text-muted-foreground',
-                        collapsed && 'justify-center px-2',
-                      )}
-                      title={collapsed ? item.label : undefined}
-                    >
-                      <span className="shrink-0">{item.icon}</span>
-                      {!collapsed && <span>{item.label}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-          </ul>
+          {menuResolved &&
+            MENU_GROUPS.map((group, groupIndex) => {
+              const groupItems = mainMenuItems.filter((item) => item.group === group);
+              if (groupItems.length === 0) return null;
+              return (
+                <div key={group} className={cn(groupIndex > 0 && 'mt-3')}>
+                  {collapsed ? (
+                    groupIndex > 0 && <div className="mx-5 mb-3 border-t border-border" />
+                  ) : (
+                    <div className="px-6 pb-1 text-xs font-medium text-muted-foreground/70">
+                      {translate(`menu.groups.${group}`)}
+                    </div>
+                  )}
+                  <ul className="space-y-1 px-3">
+                    {groupItems.map((item) => {
+                      const isActive = `/${activeSection}` === item.key;
+                      return (
+                        <li key={item.key}>
+                          <Link
+                            href={item.key}
+                            className={cn(
+                              'flex items-center gap-3 px-3 py-3 rounded-md transition-colors text-sm',
+                              'hover:bg-accent hover:text-accent-foreground',
+                              isActive
+                                ? 'bg-accent text-accent-foreground font-medium'
+                                : 'text-muted-foreground',
+                              collapsed && 'justify-center px-2',
+                            )}
+                            title={collapsed ? item.label : undefined}
+                          >
+                            <span className="shrink-0">{item.icon}</span>
+                            {!collapsed && <span>{item.label}</span>}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
         </nav>
 
         {/* Bottom Menu - Help Link */}

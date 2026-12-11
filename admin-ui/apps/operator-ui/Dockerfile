@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-# Build context is the monorepo root.
+# Build context is the admin-ui workspace root (the directory holding pnpm-workspace.yaml).
 
 FROM --platform=${BUILDPLATFORM:-linux/amd64} node:24.16.0 AS builder
 

@@ -1,0 +1,77 @@
+{
+  "Transactions": {
+    "Transactions": "充电记录",
+    "transaction": "充电记录",
+    "toggleActiveStatus": "切换进行中状态",
+    "toggleActiveWarning": "即将把这条充电记录标记为 ",
+    "toggleActiveCaution": "警告：此操作可能导致界面显示与实际充电状态不一致。请在确认无误后再继续。",
+    "noDataFound": "未找到 ID 为 {id} 的充电记录。",
+    "columns": {
+      "transactionId": "记录 ID",
+      "active": "进行中",
+      "stationId": "充电桩 ID",
+      "location": "站点",
+      "idToken": "ID 令牌",
+      "totalKwh": "总电量 kWh",
+      "status": "状态",
+      "startTime": "开始时间",
+      "endTime": "结束时间",
+      "createdAt": "创建时间",
+      "updatedAt": "更新时间"
+    },
+    "detail": {
+      "stationId": "充电桩 ID",
+      "location": "站点",
+      "totalKwh": "总电量 kWh",
+      "chargingState": "充电状态",
+      "startTime": "开始时间",
+      "endTime": "结束时间",
+      "tariff": "资费",
+      "timeSpentCharging": "充电时长"
+    },
+    "tabs": {
+      "meterValueData": "电表数据",
+      "events": "事件",
+      "ocppMessages": "OCPP 报文",
+      "contexts": "读数场景：",
+      "selectReadingContexts": "选择读数场景",
+      "searchReadingContexts": "搜索读数场景"
+    },
+    "charts": {
+      "timeElapsed": "已用时间",
+      "stateOfChargeLabel": "电池电量 SoC（%）",
+      "stateOfChargeTitle": "电池电量变化",
+      "noStateOfChargeData": "暂无电池电量数据",
+      "energyLabel": "电量（kWh）",
+      "energyTitle": "电量变化",
+      "noEnergyData": "暂无电量数据",
+      "voltageLabel": "电压（V）",
+      "voltageTitle": "电压变化",
+      "noVoltageData": "暂无电压数据",
+      "powerLabel": "功率（kW）",
+      "powerTitle": "功率变化",
+      "noPowerData": "暂无功率数据",
+      "currentLabel": "电流（A）",
+      "currentTitle": "电流变化",
+      "noCurrentData": "暂无电流数据"
+    },
+    "events": {
+      "eventType": "事件类型",
+      "timestamp": "时间戳",
+      "seqNo": "序号",
+      "triggerReason": "触发原因",
+      "viewMeterValues": "查看电表读数"
+    },
+    "meterValues": {
+      "id": "ID",
+      "timestamp": "时间戳",
+      "sampleValues": "采样值",
+      "value": "数值",
+      "context": "场景",
+      "measurand": "测量项",
+      "phase": "相位",
+      "location": "位置",
+      "sampledValue": "采样值 {index}"
+    }
+  }
+}

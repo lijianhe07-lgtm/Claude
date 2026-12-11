@@ -1,0 +1,49 @@
+{
+  "NetworkAlerts": {
+    "NetworkAlerts": "网络告警",
+    "networkAlert": "网络告警",
+    "noDataFound": "未找到 ID 为 {id} 的网络告警。",
+    "columns": {
+      "id": "ID",
+      "severity": "严重程度",
+      "status": "状态",
+      "type": "类型",
+      "stationId": "充电桩 ID",
+      "evse": "EVSE",
+      "connector": "充电枪",
+      "details": "详情",
+      "occurrenceCount": "发生次数",
+      "firstSeenAt": "首次发生",
+      "lastSeenAt": "最近发生",
+      "resolvedAt": "解决时间",
+      "resolvedBy": "解决人",
+      "statusNote": "状态备注",
+      "updatedAt": "更新时间"
+    },
+    "detail": {
+      "type": "类型",
+      "stationId": "充电桩 ID",
+      "evse": "EVSE",
+      "connector": "充电枪",
+      "firstSeenAt": "首次发生",
+      "lastSeenAt": "最近发生",
+      "occurrenceCount": "发生次数",
+      "resolvedAt": "解决时间",
+      "resolvedBy": "解决人",
+      "statusNote": "状态备注",
+      "offlineSince": "离线起始时间",
+      "connectorStatus": "充电枪状态",
+      "errorCode": "错误码",
+      "reasons": "失败原因",
+      "actions": "操作"
+    },
+    "tabs": {
+      "occurrences": "发生记录"
+    },
+    "occurrences": {
+      "occurredAt": "发生时间",
+      "severity": "严重程度",
+      "details": "详情"
+    }
+  }
+}

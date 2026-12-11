@@ -1,0 +1,60 @@
+{
+  "Authorizations": {
+    "Authorizations": "授权管理",
+    "authorization": "授权",
+    "noDataFound": "未找到 ID 为 {id} 的授权。",
+    "noId": "无 ID",
+    "allowed": "允许",
+    "notAllowed": "不允许",
+    "columns": {
+      "authorizationId": "授权 ID",
+      "type": "类型",
+      "status": "状态",
+      "concurrentTransactions": "并发充电",
+      "allowedTypes": "允许的类型",
+      "disallowedPrefixes": "禁用的前缀",
+      "createdAt": "创建时间",
+      "updatedAt": "更新时间"
+    },
+    "fields": {
+      "idToken": "ID 令牌（卡号）",
+      "idTokenType": "ID 令牌类型",
+      "status": "状态",
+      "cacheExpiryDateTime": "缓存过期时间",
+      "chargingPriority": "充电优先级",
+      "language1": "语言 1",
+      "language2": "语言 2",
+      "personalMessage": "个性化消息",
+      "groupAuthorizationId": "授权组 ID",
+      "allowedConnectorTypes": "允许的充电枪类型（逗号分隔）",
+      "disallowedEvseIdPrefixes": "禁用的 EVSE ID 前缀（逗号分隔）",
+      "realTimeAuth": "实时鉴权",
+      "realTimeAuthUrl": "实时鉴权 URL",
+      "realTimeAuthTimeout": "实时鉴权超时（秒）",
+      "concurrentTransaction": "允许并发充电",
+      "additionalInfo": "附加信息",
+      "additionalIdToken": "附加 ID 令牌 #{index}",
+      "type": "类型",
+      "typeNumbered": "类型 #{index}"
+    },
+    "placeholders": {
+      "selectType": "选择类型",
+      "searchTypes": "搜索类型",
+      "selectStatus": "选择状态",
+      "searchStatuses": "搜索状态",
+      "allowedConnectorTypes": "例如 Type2, CCS",
+      "disallowedEvseIdPrefixes": "例如 EVSE1, EVSE2",
+      "selectOption": "请选择",
+      "searchOption": "搜索选项",
+      "additionalInfo": "附加信息",
+      "type": "类型"
+    },
+    "detail": {
+      "partner": "合作方",
+      "realTimeAuthTimeoutSeconds": "{timeout} 秒"
+    },
+    "validation": {
+      "idTokenRequired": "请输入 ID 令牌"
+    }
+  }
+}

@@ -40,12 +40,13 @@ const getConfig: () => {
   gcpCloudStorageCoreBucketName?: string;
   helpVideoUrl?: string;
   allowImageUpload: boolean;
+  hiddenMenus: string[]; // Menu sections hidden from the sidebar, e.g. ['partners', 'tariffs']
 } = () => {
   const authProviderResult = AuthProviderTypeEnum.safeParse(process.env.NEXT_PUBLIC_AUTH_PROVIDER);
   const authProvider = authProviderResult.success ? authProviderResult.data : 'generic';
 
   return {
-    appName: process.env.NEXT_PUBLIC_APP_NAME || 'CitrineOS',
+    appName: process.env.NEXT_PUBLIC_APP_NAME || 'ChargeMAX',
     bannerMessage: process.env.NEXT_PUBLIC_BANNER_MESSAGE,
     googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY || 'YOUR_GOOGLE_MAPS_API_KEY',
     googleMapsAddressApiKey:
@@ -67,7 +68,7 @@ const getConfig: () => {
     wsUrl: process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8090/v1/graphql',
     citrineCoreUrl: process.env.NEXT_PUBLIC_CITRINE_CORE_URL,
     fileServer: process.env.NEXT_PUBLIC_FILE_SERVER_URL,
-    logoUrl: process.env.NEXT_PUBLIC_LOGO_URL,
+    logoUrl: process.env.NEXT_PUBLIC_LOGO_URL || '/logo-collapsed.svg',
     adminEmail: process.env.NEXT_PUBLIC_ADMIN_EMAIL,
     adminPassword: process.env.ADMIN_PASSWORD,
     authProvider,
@@ -87,6 +88,10 @@ const getConfig: () => {
     awsS3CoreBucketName: process.env.AWS_S3_CORE_BUCKET_NAME || 'YOUR_AWS_S3_CORE_BUCKET_NAME',
     helpVideoUrl: process.env.NEXT_PUBLIC_HELP_VIDEO_URL || '/videos/help-video.mp4', // Default local path; override with env var for external URLs
     allowImageUpload: process.env.ALLOW_IMAGE_UPLOAD === 'true',
+    hiddenMenus: (process.env.NEXT_PUBLIC_HIDDEN_MENUS ?? 'partners')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
   };
 };
 

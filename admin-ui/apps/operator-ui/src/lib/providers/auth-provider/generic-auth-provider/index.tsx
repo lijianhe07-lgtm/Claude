@@ -83,9 +83,11 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
+    <div className="flex min-h-screen items-center justify-center bg-cover bg-[url(/gradient.svg)] px-4 py-12 sm:px-6 lg:px-8">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-black.svg" alt={config.appName} className="mx-auto mb-4 h-12 w-auto" />
           <CardTitle className="text-2xl font-bold text-center">
             {translate('pages.login.title')}
           </CardTitle>

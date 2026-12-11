@@ -307,6 +307,12 @@
     "language": "Language",
     "expandSidebar": "Expand sidebar",
     "collapseSidebar": "Collapse sidebar",
+    "groups": {
+      "monitoring": "Monitoring",
+      "devices": "Devices",
+      "business": "Business",
+      "roaming": "Roaming"
+    },
     "themes": {
       "changeTo": "Change to",
       "dark": "Dark",

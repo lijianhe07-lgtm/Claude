@@ -37,10 +37,12 @@
   --radius-xl: calc(var(--radius) + 6px);
 
   /* Font */
-  --font-sans: var(--font-roobert), system-ui, sans-serif;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
 
   /* Non-themed Colors */
-  --light-mode: #ffae0b;
+  --light-mode: #ffb547;
   --light-mode-foreground: #442b00;
   --dark-mode: #d7dcff;
   --dark-mode-foreground: #000d37;
@@ -56,14 +58,14 @@
   --card-foreground: #131211;
   --popover: oklch(1 0 0);
   --popover-foreground: #131211;
-  --primary: #ffae0b;
-  --primary-foreground: #6e4900;
-  --secondary: #a5b2ff;
-  --secondary-foreground: #000d37;
+  --primary: #259c9a;
+  --primary-foreground: #ffffff;
+  --secondary: #d3ebea;
+  --secondary-foreground: #124f4e;
   --muted: #e7e6e4;
   --muted-foreground: #32302e;
-  --accent: hsl(40, 5.88%, 95%);
-  --accent-foreground: #6e87ff;
+  --accent: #eef6f6;
+  --accent-foreground: #1e7d7b;
   --destructive: #f61631;
   --success: #3db014;
   --warning: #ff7300;
@@ -74,26 +76,26 @@
 
 [data-theme='dark'] {
   /* Dark mode colors */
-  --background: #16151e;
+  --background: #0b0f13;
   --foreground: #f0f0f0;
-  --card: #23242e;
+  --card: #141a20;
   --card-foreground: #f0f0f0;
-  --popover: #23242e;
+  --popover: #141a20;
   --popover-foreground: #f0f0f0;
-  --primary: hsl(40.08, 100%, 60%);
-  --primary-foreground: #6e4900;
-  --secondary: #d7dcff;
-  --secondary-foreground: #00226e;
+  --primary: #19f0c4;
+  --primary-foreground: #05221c;
+  --secondary: #124f4e;
+  --secondary-foreground: #d3ebea;
   --muted: #32302e;
   --muted-foreground: #c3bdb9;
-  --accent: hsl(234.55, 13.58%, 25%);
-  --accent-foreground: #a5b2ff;
+  --accent: #1c262d;
+  --accent-foreground: #19f0c4;
   --destructive: hsl(352.77, 92.56%, 60%);
   --success: hsl(104.23, 79.59%, 40%);
   --warning: #ffa45a;
-  --border: hsl(234.55, 13.58%, 30%);
-  --input: hsl(234.55, 13.58%, 35%);
-  --ring: hsl(234.55, 13.58%, 30%);
+  --border: #26323a;
+  --input: #33424c;
+  --ring: #26323a;
 }
 
 @layer base {

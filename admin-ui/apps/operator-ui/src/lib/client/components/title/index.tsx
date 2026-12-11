@@ -19,7 +19,15 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
   const { theme } = useTheme();
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: 130,
+        display: 'flex',
+        alignItems: 'center',
+      }}
+    >
       <motion.img
         src={LOGO_URL}
         alt="Collapsed Logo"
@@ -32,7 +40,7 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
         }}
         style={{
           position: 'absolute',
-          height: '100%',
+          height: 72,
         }}
       />
       {!collapsed && (
@@ -40,7 +48,7 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
           style={{
             position: 'relative',
             width: '80%',
-            height: '60%',
+            height: 56,
             margin: '0 auto',
           }}
         >

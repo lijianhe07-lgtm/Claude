@@ -1,0 +1,67 @@
+{
+  "TenantPartners": {
+    "TenantPartners": "合作方",
+    "tenantPartner": "合作方",
+    "noDataFound": "未找到 ID 为 {id} 的合作方。",
+    "unnamedBusiness": "未命名企业",
+    "loadingPartnerData": "正在加载合作方数据...",
+    "columns": {
+      "name": "名称",
+      "countryCode": "国家代码",
+      "partyId": "Party ID"
+    },
+    "fields": {
+      "countryCode": "国家代码",
+      "partyId": "Party ID",
+      "versionsUrl": "Versions URL",
+      "clientToken": "客户端令牌",
+      "ocpiVersion": "OCPI 版本",
+      "versionDetailsUrl": "Version Details URL",
+      "serverCredentialsVersionsUrl": "（服务端凭据）Versions URL",
+      "serverCredentialsToken": "（服务端凭据）令牌",
+      "roles": "角色",
+      "role": "角色",
+      "businessName": "企业名称",
+      "website": "网站"
+    },
+    "placeholders": {
+      "selectVersion": "选择版本",
+      "selectRole": "选择角色",
+      "businessName": "企业名称",
+      "website": "网站"
+    },
+    "validation": {
+      "countryCodeLength": "国家代码必须为 2 个字符。",
+      "partyIdLength": "Party ID 必须为 3 个字符。"
+    },
+    "notifications": {
+      "createSuccess": "合作方创建成功",
+      "updateSuccess": "合作方更新成功",
+      "createError": "创建合作方出错：{message}",
+      "updateError": "更新合作方出错：{message}"
+    },
+    "detail": {
+      "countryCode": "国家代码",
+      "partyId": "Party ID",
+      "website": "网站",
+      "roles": "角色",
+      "ocpiVersion": "OCPI 版本",
+      "versionsUrl": "Versions URL",
+      "logoAlt": "{name} 标志"
+    },
+    "tabs": {
+      "endpoints": "接口端点"
+    },
+    "endpoints": {
+      "endpoint": "端点",
+      "identifier": "标识符",
+      "url": "URL",
+      "noEndpointsFound": "未找到端点",
+      "deleteConfirm": "确定要删除这个端点吗？此操作无法撤销。",
+      "errorIdentifierRequired": "请输入标识符",
+      "errorUrlRequired": "请输入 URL",
+      "placeholderIdentifier": "输入标识符",
+      "placeholderUrl": "输入 URL"
+    }
+  }
+}

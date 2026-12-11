@@ -1,0 +1,53 @@
+# ChargeMAX 管理后台（admin-ui）
+
+基于 CitrineOS 官方 Operator UI 定制的 ChargeMAX 充电桩管理后台。
+
+- 上游来源：`citrineos/citrineos-core` 标签 **v2.1.0**（commit `4fd7599`），目录 `apps/operator-ui`（UI 版本 1.4.0）和它依赖的 `packages/types`。
+  从 core v2.1.0 起，Operator UI 已并入 core 仓库并随 core 一起发版，所以 UI 必须与 core 用同一个标签。
+- 技术栈：Next.js 15 + React 19 + Refine 5 + Tailwind 4，数据走 Hasura GraphQL，指令走 CitrineOS Core API。
+- 许可证：Apache-2.0（见 `LICENSE`），各源文件保留上游版权声明。
+
+## 相对上游的改动
+
+| 内容 | 位置 |
+| --- | --- |
+| 品牌名 ChargeMAX、logo、favicon | `apps/operator-ui/public/logo-*.svg`、`favicon.svg`、`src/lib/utils/config.ts` |
+| 品牌配色（浅色主色 `#259C9A`，深色主色 `#19F0C4`） | `apps/operator-ui/src/app/globals.css`、`public/gradient*.svg` |
+| 简体中文（默认语言），保留 English / Português | `apps/operator-ui/public/locales/zh-CN/`、`src/lib/utils/consts.tsx` |
+| 侧边栏分组（运行监控 / 设备管理 / 业务管理 / 漫游互联），可按环境变量隐藏菜单 | `apps/operator-ui/src/lib/client/components/main-menu/main-menu.tsx` |
+| 去掉上游的 Roobert 商业字体，改用系统字体（中文显示更好） | `apps/operator-ui/src/app/layout.tsx` |
+| 工作区精简为只含 UI 和 types 两个包 | `package.json`、`pnpm-workspace.yaml` |
+
+## 环境变量（新增）
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APP_NAME` | `ChargeMAX` | 浏览器标题和 logo 的替代文字 |
+| `NEXT_PUBLIC_DEFAULT_LOCALE` | `zh-CN` | 默认语言，可选 `zh-CN` / `en` / `pt-BR` |
+| `NEXT_PUBLIC_HIDDEN_MENUS` | `partners` | 逗号分隔，要隐藏的侧边栏菜单 |
+| `NEXT_PUBLIC_LOGO_URL` | `/logo-collapsed.svg` | 侧边栏收起时的图标 |
+
+其余变量（Hasura 地址、Core 地址、管理员账号等）与上游一致，见 `apps/operator-ui/.env.local` 和 `apps/operator-ui/README.MD`。
+`NEXT_PUBLIC_*` 变量在构建时写入前端，改动后需要重新构建镜像。
+`.env.local` 里的密码和密钥是上游的本地开发默认值，生产环境必须全部替换。
+
+## 开发与构建
+
+需要 Node.js ≥ 24.16 和 pnpm 10。
+
+```bash
+pnpm install
+pnpm dev          # 先构建 types，再启动 UI，http://localhost:3000
+pnpm build        # 生产构建
+```
+
+Docker 镜像（构建上下文是本目录）：
+
+```bash
+docker build -f apps/operator-ui/Dockerfile -t chargemax-admin-ui .
+```
+
+## 跟进上游版本
+
+core 发新版后，把新标签的 `apps/operator-ui` 和 `packages/types` 与本目录做三方合并（以 v2.1.0 为基准），
+重点检查上表列出的文件，并把上游 `public/locales/en` 里新增的词条补译到 `zh-CN`。
