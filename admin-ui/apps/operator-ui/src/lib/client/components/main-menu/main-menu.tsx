@@ -17,6 +17,7 @@ import {
   Link2,
   ScanBarcode,
   Smartphone,
+  Factory,
   Home,
   KeyRound,
   LayoutGrid,
@@ -60,6 +61,7 @@ export enum MenuSection {
   OP_LOG = 'op-log',
   // Scoped charger list for customer (operator) accounts, and super-admin pages
   CHARGERS = 'chargers',
+  FACTORY = 'factory',
   ACCOUNTS = 'accounts',
   APPS = 'apps',
 }
@@ -193,6 +195,12 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       group: 'chargemax',
       label: translate('MG.menu.opLog'),
       icon: <History className="size-5" />,
+    },
+    {
+      key: `/${MenuSection.FACTORY}`,
+      group: 'chargemax',
+      label: translate('MG.menu.factory'),
+      icon: <Factory className="size-5" />,
     },
     // Business
     {

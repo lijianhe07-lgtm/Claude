@@ -42,7 +42,8 @@ const KNOWN_ACTIONS = new Set(
     'sn:update user:disable user:enable user:logout_all app:bind app:unbind app:start app:stop app:set_current app:reboot ' +
     'app:set_work_mode app:set_card app:price app:offline_ok app:share_code app:member_ctrl app:smart_stop app:delete_account ' +
     'bind:admin_bind ocpp:change_config station:purge sn:set_app brand:create brand:update brand:delete account:login ' +
-    'account:create account:update account:set_password account:disable account:enable account:delete account:change_password'
+    'account:create account:update account:set_password account:disable account:enable account:delete account:change_password factory:login factory:allocate factory:flash factory:label ' +
+    'factory:fw_upload factory:fw_enable factory:profile_save factory:task_save factory:op_save factory:passwd'
   ).split(' '),
 );
 
@@ -154,7 +155,7 @@ export const OpLog = () => {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t('MG.common.all')}</SelectItem>
-            {['admin', 'user', 'system'].map((x) => (
+            {['admin', 'user', 'system', 'factory'].map((x) => (
               <SelectItem key={x} value={x}>
                 {t(`MG.actorType.${x}`)}
               </SelectItem>

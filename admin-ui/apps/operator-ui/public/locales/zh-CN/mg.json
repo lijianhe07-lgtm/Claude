@@ -8,7 +8,8 @@
       "opLog": "操作日志",
       "chargers": "我的充电桩",
       "accounts": "账号管理",
-      "apps": "App 管理"
+      "apps": "App 管理",
+      "factory": "产线管理"
     },
     "common": {
       "all": "全部",
@@ -86,7 +87,8 @@
     "actorType": {
       "admin": "管理员",
       "user": "App 用户",
-      "system": "系统"
+      "system": "系统",
+      "factory": "产线"
     },
     "sn": {
       "title": "SN 管理",
@@ -349,7 +351,17 @@
       "account_disable": "停用后台账号",
       "account_enable": "恢复后台账号",
       "account_delete": "删除后台账号",
-      "account_change_password": "修改自己的密码"
+      "account_change_password": "修改自己的密码",
+      "factory_login": "产线账号登录",
+      "factory_allocate": "产线申请 SN",
+      "factory_flash": "刷机结果",
+      "factory_label": "打印铭牌",
+      "factory_fw_upload": "上传产线固件",
+      "factory_fw_enable": "启用 / 停用产线固件",
+      "factory_profile_save": "修改生产模板",
+      "factory_task_save": "新建 / 修改生产任务",
+      "factory_op_save": "修改产线账号",
+      "factory_passwd": "产线账号改密码"
     },
     "station": {
       "tab": "用户与配置",
@@ -505,6 +517,109 @@
       "empty": "名下还没有充电桩",
       "manage": "充电桩管理",
       "manageHint": "用户绑定和 OCPP 配置"
+    },
+    "factory": {
+      "title": "产线管理",
+      "description": "刷机工具的工程师端：在这里编好任务、模板和固件，产线电脑上的刷机工具只需要输入任务号就能生产。",
+      "edit": "修改",
+      "on": "启用",
+      "off": "已停用",
+      "enable": "启用",
+      "disable": "停用",
+      "updated": "最近修改",
+      "tab": {
+        "tasks": "生产任务",
+        "profiles": "生产模板",
+        "fw": "固件库",
+        "units": "刷机记录",
+        "ops": "产线账号"
+      },
+      "task": {
+        "no": "任务号",
+        "model": "型号",
+        "profile": "生产模板",
+        "progress": "进度",
+        "cards": "RFID 卡",
+        "cardsN": "{n} 张 / 台",
+        "open": "开放",
+        "closed": "已关闭",
+        "create": "新建任务",
+        "editTitle": "修改任务",
+        "empty": "还没有生产任务",
+        "hint": "操作员在刷机工具里输入任务号，型号、固件、刷写步骤和 RFID 卡数量都由任务带出，不需要也不能手填。",
+        "formHint": "型号会印在铭牌上，只能用英文、数字和常用符号。任务有产出后不能再换模板和 App。",
+        "qty": "计划数量",
+        "cardsPer": "每台 RFID 卡数量（0–5）",
+        "sample": "样机任务（流水号 900–999，最多 100 台）",
+        "openHint": "开放生产（取消勾选后产线不能再用这个任务号）"
+      },
+      "profile": {
+        "name": "模板名称",
+        "prefix": "SN 前 8 位",
+        "fw": "固件",
+        "steps": "刷写步骤",
+        "stepsN": "{n} 步",
+        "create": "新建模板",
+        "editTitle": "修改模板",
+        "empty": "还没有生产模板",
+        "hint": "模板决定一种产品怎么刷：SN 前 8 位、固件、写进主板的出厂参数、铭牌文字和刷写步骤。",
+        "formHint": "SN 前 8 位由下面六个选项拼出，不需要手填。修改模板后，产线上已加载的任务会自动重新加载。",
+        "prefixHint": "选项来自 SN 编码定义表 {v}。生产日序号、流水号和校验位在刷机那一刻由后台生成。",
+        "env": "出厂参数（每行一个 键=值）",
+        "envHint": "可用占位符：{sn}、{ocpp_password}、{ocpp_url}、{devkey}、{model}，刷机时由后台填入。",
+        "labelVars": "铭牌文字（每行一个 键=值，不写的用标签原稿上的默认文字）",
+        "enabledHint": "启用这个模板",
+        "unused": "未使用的步骤（勾选加入）",
+        "stepsHint": "步骤只能从刷机工具内置的动作里选和排序，后台不会下发任何代码。连接、写入固件、校验三步必须保留。",
+        "moveUp": "上移",
+        "moveDown": "下移",
+        "removeStep": "移除这一步"
+      },
+      "sn": {
+        "model": "型号",
+        "power": "功率",
+        "std": "接口标准",
+        "form": "接口形式",
+        "comm": "通信与固件",
+        "opt": "DLB / 输入插头"
+      },
+      "fw": {
+        "name": "固件",
+        "size": "大小",
+        "addr": "烧录地址",
+        "uploaded": "上传",
+        "upload": "上传固件",
+        "empty": "固件库是空的",
+        "hint": "产线固件只保存在后台。操作员登录并加载任务后固件才下发到刷机工具的内存里，退出登录立即清除。",
+        "uploadHint": "上传整片镜像 .bin（含引导程序，从 0x08000000 写起，最大 1 MB）。同一个文件不能重复上传。",
+        "file": "固件文件",
+        "namePlaceholder": "名称，如 C11B-OCPP",
+        "versionPlaceholder": "版本，如 1.0.0"
+      },
+      "unit": {
+        "ok": "成功",
+        "failed": "失败",
+        "allocated": "已发号未完成",
+        "other": "其他",
+        "op": "操作员 / 工位",
+        "duration": "用时",
+        "attempts": "次数",
+        "todayOk": "今天成功",
+        "todayFailed": "今天失败",
+        "searchTask": "按任务号筛选",
+        "empty": "还没有刷机记录"
+      },
+      "op": {
+        "name": "用户名",
+        "operator": "操作员",
+        "engineer": "工程师（旧）",
+        "createdBy": "创建人",
+        "create": "新建产线账号",
+        "empty": "还没有产线账号",
+        "hint": "产线账号只用来登录产线电脑上的刷机工具，不能登录这个管理后台。",
+        "formHint": "用户名 2–40 位字母、数字和 _ . @ -；密码至少 10 位。重置密码后该账号在所有电脑上都要重新登录。",
+        "namePlaceholder": "用户名，如 line01"
+      }
     }
   }
 }
