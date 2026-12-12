@@ -361,7 +361,9 @@
       "factory_profile_save": "修改生产模板",
       "factory_task_save": "新建 / 修改生产任务",
       "factory_op_save": "修改产线账号",
-      "factory_passwd": "产线账号改密码"
+      "factory_passwd": "产线账号改密码",
+      "factory_label_save": "修改铭牌标签",
+      "factory_label_delete": "删除铭牌标签"
     },
     "station": {
       "tab": "用户与配置",
@@ -532,7 +534,8 @@
         "profiles": "生产模板",
         "fw": "固件库",
         "units": "刷机记录",
-        "ops": "产线账号"
+        "ops": "产线账号",
+        "labels": "铭牌标签"
       },
       "task": {
         "no": "任务号",
@@ -619,6 +622,61 @@
         "hint": "产线账号只用来登录产线电脑上的刷机工具，不能登录这个管理后台。",
         "formHint": "用户名 2–40 位字母、数字和 _ . @ -；密码至少 10 位。重置密码后该账号在所有电脑上都要重新登录。",
         "namePlaceholder": "用户名，如 line01"
+      }
+    },
+    "label": {
+      "name": "标签名称",
+      "paper": "纸张",
+      "elements": "元素",
+      "empty": "还没有铭牌标签",
+      "hint": "在这里排铭牌版式。刷机工具打印时向后台取这张标签的 TSPL 指令，直接发给标签打印机。在\"生产模板\"里选择用哪一张标签。",
+      "create": "新建标签",
+      "createBlank": "新建空白标签",
+      "fromPreset": "从\"{name}\"新建",
+      "editTitle": "编辑铭牌标签",
+      "editorHint": "在左边拖动元素排版，中间改纸张和元素属性，右边是示例数据和实际发给打印机的 TSPL 指令。位置和尺寸单位都是毫米。",
+      "previewHint": "预览中文字用电脑字体近似显示，条码图案只是示意（位置和大小是准的），二维码是真实图案。最终效果以打印机打出来的为准。",
+      "width": "宽 (mm)",
+      "height": "高 (mm)",
+      "gap": "间隙 (mm)",
+      "dpi": "分辨率",
+      "density": "浓度 0–15",
+      "speed": "速度",
+      "flip": "旋转 180° 打印（DIRECTION 1）",
+      "noElements": "还没有元素，用上面的按钮添加",
+      "content": "内容（可用 {sn} 等占位符）",
+      "font": "字体",
+      "fontScalable": "0 · 可缩放字体",
+      "fontChinese": "TSS24.BF2 · 中文 24×24",
+      "fontBitmap": "{n} · 点阵 {s}",
+      "sizePt": "字号 (pt)",
+      "sizeMul": "放大倍数",
+      "barHeight": "条码高 (mm)",
+      "narrow": "窄条宽度 (点)",
+      "human": "条码下方打印文字",
+      "cell": "模块大小 (点)",
+      "ecc": "纠错等级",
+      "w": "宽 (mm)",
+      "h": "高 (mm)",
+      "thickness": "线宽 (mm)",
+      "rotation": "旋转",
+      "imgWidth": "图片宽 mm",
+      "imgInfo": "单色点阵，{w} × {h} mm。要改大小请删掉后按新的宽度重新上传。",
+      "imgFailed": "这张图片读不出来",
+      "sample": "示例数据（只用于预览）",
+      "sampleHint": "打印时 {sn}、{model}、{date}、{prod_date}、{task} 由后台按那台设备填入，其余的来自生产模板的\"铭牌文字\"，没写的用这里的默认值。",
+      "copy": "复制",
+      "copied": "已复制",
+      "tsplHint": ".prn 文件可以直接发给打印机试打（例如 copy /b 文件 打印机端口）。可缩放字体 \"0\" 需要打印机支持（TSC 原厂支持，部分兼容机型没有），不支持时改用点阵字体。",
+      "forProfile": "铭牌标签",
+      "none": "不打印铭牌",
+      "el": {
+        "text": "文字",
+        "barcode": "条码",
+        "qrcode": "二维码",
+        "line": "线",
+        "box": "方框",
+        "image": "图片"
       }
     }
   }

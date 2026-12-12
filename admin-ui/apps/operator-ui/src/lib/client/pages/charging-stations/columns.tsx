@@ -47,12 +47,26 @@ export const getChargingStationsColumns = (
         />
       ),
     },
+    // ChargeMAX: the vendor reported in BootNotification tells which customer (brand) a charger was built for.
+    {
+      key: 'vendor',
+      header: t('ChargingStations.columns.vendor', 'Vendor'),
+      visible: true,
+      filterConfig: {
+        type: 'text',
+        field: 'chargePointVendor',
+        label: t('ChargingStations.columns.vendor', 'Vendor'),
+      },
+      cellRender: ({ row }: CellContext<ChargingStationDetailsDto, unknown>) => (
+        <span>{row.original.chargePointVendor || EMPTY_VALUE}</span>
+      ),
+    },
     ...(includeLocation
       ? [
           {
             key: ChargingStationDetailsProps.location,
             header: t('ChargingStations.columns.location', 'Location'),
-            visible: true,
+            visible: false,
             cellRender: ({ row }: CellContext<ChargingStationDetailsDto, unknown>) => (
               <TableCellLink
                 path={`/${MenuSection.LOCATIONS}/${row.original.location?.id}`}
@@ -78,9 +92,19 @@ export const getChargingStationsColumns = (
       ),
     },
     {
+      key: ChargingStationDetailsProps.firmwareVersion,
+      header: t('ChargingStations.columns.firmwareVersion', 'Firmware Version'),
+      visible: true,
+      sortable: true,
+      filterConfig: {
+        type: 'text',
+        label: t('ChargingStations.columns.firmwareVersion', 'Firmware Version'),
+      },
+    },
+    {
       key: ChargingStationDetailsProps.protocol,
       header: t('ChargingStations.columns.protocol', 'Protocol'),
-      visible: true,
+      visible: false,
       filterConfig: {
         type: 'enum',
         label: t('ChargingStations.columns.protocol', 'Protocol'),
@@ -98,11 +122,6 @@ export const getChargingStationsColumns = (
       key: 'vendorModel',
       header: t('ChargingStations.columns.vendorModel', 'Vendor / Model'),
       visible: false,
-      filterConfig: {
-        type: 'text',
-        field: 'chargePointVendor',
-        label: t('ChargingStations.columns.vendor', 'Vendor'),
-      },
       cellRender: ({ row }: CellContext<ChargingStationDetailsDto, unknown>) => (
         <span>{`${row.original.chargePointVendor ?? EMPTY_VALUE} / ${row.original.chargePointModel ?? EMPTY_VALUE}`}</span>
       ),
@@ -151,15 +170,6 @@ export const getChargingStationsColumns = (
           )}
         </div>
       ),
-    },
-    {
-      key: ChargingStationDetailsProps.firmwareVersion,
-      header: t('ChargingStations.columns.firmwareVersion', 'Firmware Version'),
-      visible: false,
-      filterConfig: {
-        type: 'text',
-        label: t('ChargingStations.columns.firmwareVersion', 'Firmware Version'),
-      },
     },
     {
       key: ChargingStationDetailsProps.createdAt,

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useTranslate } from '@refinedev/core';
-import { ArrowDown, ArrowUp, KeyRound, Pencil, Plus, Upload } from 'lucide-react';
+import { ArrowDown, ArrowUp, KeyRound, Pencil, Plus, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@lib/client/components/ui/badge';
 import { Button } from '@lib/client/components/ui/button';
@@ -39,6 +39,7 @@ import {
   useMgAction,
   useMgErrorText,
 } from '@lib/client/mg/ui';
+import { BLANK_TPL, type LabelDoc, LabelEditor, type LabelTpl } from './label-editor';
 
 // ---------- data shapes (mg-app-api factory.mjs) ----------
 interface Fw {
@@ -58,7 +59,7 @@ interface Profile {
   name: string;
   sn_prefix: string;
   env: Record<string, string>;
-  label: { template?: string; vars?: Record<string, string> };
+  label: { template?: string; vars?: Record<string, string>; tpl_id?: string };
   options: Record<string, unknown>;
   batch: string;
   note: string;
@@ -179,7 +180,7 @@ export const Factory = () => {
       <MgError error={tasks.error || profiles.error || fws.error} />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
-          {['tasks', 'profiles', 'fw', 'units', 'ops'].map((k) => (
+          {['tasks', 'profiles', 'labels', 'fw', 'units', 'ops'].map((k) => (
             <TabsTrigger key={k} value={k}>
               {t(`MG.factory.tab.${k}`)}
             </TabsTrigger>
@@ -202,6 +203,9 @@ export const Factory = () => {
             canWrite={canGlobal}
             reload={profiles.reload}
           />
+        </TabsContent>
+        <TabsContent value="labels" className="flex flex-col gap-4 mt-3">
+          {tab === 'labels' && <LabelsTab canWrite={canGlobal} />}
         </TabsContent>
         <TabsContent value="fw" className="flex flex-col gap-4 mt-3">
           <FwTab
@@ -542,6 +546,7 @@ interface ProfileForm {
   fw_id: string;
   env: string;
   labelVars: string;
+  labelId: string;
   steps: string[];
   enabled: boolean;
   old?: Profile;
@@ -635,6 +640,7 @@ function ProfilesTab({
                 fw_id: r.fw?.id || '',
                 env: kvToText(r.env),
                 labelVars: kvToText(r.label?.vars),
+                labelId: r.label?.tpl_id ? String(r.label.tpl_id) : '',
                 steps: r.steps,
                 enabled: r.enabled,
                 old: r,
@@ -662,6 +668,7 @@ function ProfilesTab({
                 fw_id: fws.find((f) => f.enabled)?.id || '',
                 env: DEFAULT_ENV,
                 labelVars: '',
+                labelId: '',
                 steps: steps.data?.default || [],
                 enabled: true,
               })
@@ -710,6 +717,7 @@ function ProfileDialog({
   const t = useTranslate();
   const text = useMgErrorText();
   const tables = useMg<Tables>('factory/tables');
+  const labels = useMg<{ rows: LabelRow[] }>('factory/labels');
   const [busy, setBusy] = useState(false);
   const set = (p: Partial<ProfileForm>) => setForm({ ...form, ...p });
   const tb = tables.data;
@@ -756,7 +764,11 @@ function ProfileDialog({
         sn_prefix: prefix,
         fw_id: form.fw_id || null,
         env,
-        label: { template: form.old?.label?.template || 'q3_v1', vars: labelVars },
+        label: {
+          template: form.old?.label?.template || 'q3_v1',
+          vars: labelVars,
+          tpl_id: form.labelId || undefined,
+        },
         batch: form.old?.batch || '',
         note: form.old?.note || '',
         enabled: form.enabled,
@@ -858,6 +870,24 @@ function ProfileDialog({
               />
             </Field>
             <p className="-mt-2 text-xs text-muted-foreground">{t('MG.factory.profile.envHint')}</p>
+            <Field label={t('MG.label.forProfile')}>
+              <Select
+                value={form.labelId || 'none'}
+                onValueChange={(v) => set({ labelId: v === 'none' ? '' : v })}
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">{t('MG.label.none')}</SelectItem>
+                  {(labels.data?.rows || []).map((l) => (
+                    <SelectItem key={l.id} value={l.id}>
+                      {l.name}（{l.width_mm} × {l.height_mm} mm）
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
             <Field label={t('MG.factory.profile.labelVars')}>
               <Textarea
                 value={form.labelVars}
@@ -1386,6 +1416,135 @@ function OpsTab({ canWrite }: { canWrite: boolean }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </>
+  );
+}
+
+// ======================= nameplate labels (TSPL) =======================
+interface LabelRow {
+  id: string;
+  name: string;
+  width_mm: number;
+  height_mm: number;
+  dpi: number;
+  elements: number;
+  updated: string | null;
+  updated_by: string;
+}
+interface Presets {
+  presets: { name: string; tpl: LabelTpl }[];
+  default_vars: Record<string, string>;
+  sample: Record<string, string>;
+}
+
+function LabelsTab({ canWrite }: { canWrite: boolean }) {
+  const t = useTranslate();
+  const act = useMgAction();
+  const text = useMgErrorText();
+  const list = useMg<{ rows: LabelRow[] }>('factory/labels');
+  const presets = useMg<Presets>('factory/label_presets');
+  const [doc, setDoc] = useState<LabelDoc | null>(null);
+  const sample = useMemo(
+    () => ({ ...(presets.data?.sample || {}), ...(presets.data?.default_vars || {}) }),
+    [presets.data],
+  );
+  const open = async (id: string) => {
+    try {
+      const r = await mgCall('factory/label_get', { id });
+      setDoc({ id: r.id, name: r.name, note: r.note, tpl: r.tpl });
+    } catch (e: any) {
+      toast.error(text(String(e?.message || e)));
+    }
+  };
+  const columns: MgColumn<LabelRow>[] = [
+    {
+      key: 'name',
+      title: t('MG.label.name'),
+      render: (r) => <span className="font-medium">{r.name}</span>,
+    },
+    {
+      key: 'size',
+      title: t('MG.label.paper'),
+      render: (r) => `${r.width_mm} × ${r.height_mm} mm · ${r.dpi} dpi`,
+    },
+    { key: 'n', title: t('MG.label.elements'), render: (r) => r.elements },
+    {
+      key: 'upd',
+      title: t('MG.factory.updated'),
+      render: (r) => (
+        <div>
+          <div>{fmtTime(r.updated)}</div>
+          <div className="text-xs text-muted-foreground">{r.updated_by}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'ops',
+      title: '',
+      render: (r) => (
+        <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+          <Button size="sm" variant="ghost" title={t('MG.factory.edit')} onClick={() => open(r.id)}>
+            <Pencil className="size-4" />
+          </Button>
+          {canWrite && (
+            <Button
+              size="sm"
+              variant="ghost"
+              title={t('MG.common.delete')}
+              onClick={async () => {
+                if (await act('factory/label_delete', { id: r.id })) list.reload();
+              }}
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          )}
+        </div>
+      ),
+    },
+  ];
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted-foreground">{t('MG.label.hint')}</p>
+        {canWrite && (
+          <div className="flex gap-2">
+            {(presets.data?.presets || []).map((p) => (
+              <Button
+                key={p.name}
+                size="sm"
+                variant="outline"
+                onClick={() => setDoc({ name: p.name, tpl: p.tpl })}
+              >
+                <Plus /> {t('MG.label.fromPreset', { name: p.name })}
+              </Button>
+            ))}
+            <Button size="sm" onClick={() => setDoc({ name: '', tpl: BLANK_TPL })}>
+              <Plus /> {t('MG.label.createBlank')}
+            </Button>
+          </div>
+        )}
+      </div>
+      <MgError error={list.error} />
+      <MgTable
+        columns={columns}
+        rows={list.data?.rows}
+        rowKey={(r) => r.id}
+        loading={list.loading}
+        empty={t('MG.label.empty')}
+        onRowClick={(r) => open(r.id)}
+      />
+      {doc && (
+        <LabelEditor
+          doc={doc}
+          sample={sample}
+          canWrite={canWrite}
+          onClose={() => setDoc(null)}
+          onSaved={() => {
+            setDoc(null);
+            list.reload();
+          }}
+        />
+      )}
     </>
   );
 }

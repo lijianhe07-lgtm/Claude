@@ -361,7 +361,9 @@
       "factory_profile_save": "Edit production template",
       "factory_task_save": "Create / edit production task",
       "factory_op_save": "Edit line account",
-      "factory_passwd": "Line account password change"
+      "factory_passwd": "Line account password change",
+      "factory_label_save": "Edit nameplate label",
+      "factory_label_delete": "Delete nameplate label"
     },
     "station": {
       "tab": "Users & configuration",
@@ -532,7 +534,8 @@
         "profiles": "Templates",
         "fw": "Firmware",
         "units": "Flash records",
-        "ops": "Line accounts"
+        "ops": "Line accounts",
+        "labels": "Nameplate labels"
       },
       "task": {
         "no": "Task no.",
@@ -619,6 +622,61 @@
         "hint": "Line accounts only sign in to the flashing tool on the production PCs; they cannot sign in to this admin UI.",
         "formHint": "User name: 2–40 letters, digits and _ . @ -; password at least 10 characters. After a reset the account must sign in again everywhere.",
         "namePlaceholder": "User name, e.g. line01"
+      }
+    },
+    "label": {
+      "name": "Label name",
+      "paper": "Paper",
+      "elements": "Elements",
+      "empty": "No nameplate labels yet",
+      "hint": "Lay out nameplates here. When printing, the flashing tool asks the backend for this label's TSPL commands and sends them straight to the label printer. Pick the label in the production template.",
+      "create": "New label",
+      "createBlank": "New blank label",
+      "fromPreset": "New from \"{name}\"",
+      "editTitle": "Edit nameplate label",
+      "editorHint": "Drag elements on the left, edit paper and element properties in the middle; on the right are the sample data and the TSPL commands that go to the printer. Positions and sizes are in millimetres.",
+      "previewHint": "Text is approximated with a screen font and barcode stripes are illustrative (position and size are exact); the QR code is real. The printed result is what counts.",
+      "width": "Width (mm)",
+      "height": "Height (mm)",
+      "gap": "Gap (mm)",
+      "dpi": "Resolution",
+      "density": "Density 0–15",
+      "speed": "Speed",
+      "flip": "Print rotated 180° (DIRECTION 1)",
+      "noElements": "No elements yet; add one with the buttons above",
+      "content": "Content (placeholders such as {sn} allowed)",
+      "font": "Font",
+      "fontScalable": "0 · scalable font",
+      "fontChinese": "TSS24.BF2 · Chinese 24×24",
+      "fontBitmap": "{n} · bitmap {s}",
+      "sizePt": "Size (pt)",
+      "sizeMul": "Magnification",
+      "barHeight": "Bar height (mm)",
+      "narrow": "Narrow bar (dots)",
+      "human": "Print text under the barcode",
+      "cell": "Module size (dots)",
+      "ecc": "Error correction",
+      "w": "Width (mm)",
+      "h": "Height (mm)",
+      "thickness": "Line width (mm)",
+      "rotation": "Rotation",
+      "imgWidth": "Image width mm",
+      "imgInfo": "Monochrome bitmap, {w} × {h} mm. To resize, delete it and upload again with the new width.",
+      "imgFailed": "This image could not be read",
+      "sample": "Sample data (preview only)",
+      "sampleHint": "At print time {sn}, {model}, {date}, {prod_date} and {task} are filled in by the backend for that unit; the others come from the template's nameplate texts, with these defaults otherwise.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "tsplHint": "The .prn file can be sent straight to the printer for a test (e.g. copy /b file printer-port). Scalable font \"0\" needs printer support (TSC printers have it, some compatibles do not); use a bitmap font otherwise.",
+      "forProfile": "Nameplate label",
+      "none": "No nameplate",
+      "el": {
+        "text": "Text",
+        "barcode": "Barcode",
+        "qrcode": "QR code",
+        "line": "Line",
+        "box": "Box",
+        "image": "Image"
       }
     }
   }
