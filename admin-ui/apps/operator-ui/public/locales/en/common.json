@@ -310,7 +310,8 @@
     "groups": {
       "monitoring": "Monitoring",
       "devices": "Devices",
-      "chargemax": "ChargeMAX",
+      "chargemax": "App operations",
+      "system": "System",
       "business": "Business",
       "roaming": "Roaming"
     },

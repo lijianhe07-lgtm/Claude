@@ -24,6 +24,8 @@ import {
   SelectValue,
 } from '@lib/client/components/ui/select';
 import { downloadCsv, fmtTime, mgCall, useMg } from '@lib/client/mg/api';
+import { AppTag } from '@lib/client/mg/app-switcher';
+import { useMgSession } from '@lib/client/mg/session';
 import {
   ConfirmAction,
   type MgColumn,
@@ -45,6 +47,7 @@ const SALE_STATES = ['unsold', 'sold', 'sample', 'scrapped'] as const;
 
 interface SnRow {
   sn: string;
+  app: string;
   gen: string;
   model: string;
   fw_type: string | null;
@@ -100,8 +103,16 @@ export const SnManagement = () => {
   const [decodeOpen, setDecodeOpen] = useState(false);
   const [detailSn, setDetailSn] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<
-    null | { kind: 'state'; value: string } | { kind: 'provision' } | { kind: 'delete' }
+    | null
+    | { kind: 'state'; value: string }
+    | { kind: 'provision' }
+    | { kind: 'delete' }
+    | { kind: 'app'; value: string }
   >(null);
+  const { me, app: currentApp } = useMgSession();
+  const apps = me?.apps || [];
+  // Moving chargers between apps is for accounts that are not limited to certain apps.
+  const canMoveApp = !!me?.can_all_apps && apps.length > 1 && !me.readonly;
   const [creds, setCreds] = useState<any[] | null>(null);
 
   const summary = useMg<Record<string, number>>('sn/summary');
@@ -171,6 +182,9 @@ export const SnManagement = () => {
       title: t('MG.sn.fwType'),
       render: (r) => (r.fw_type ? t(`MG.fwType.${r.fw_type}`) : t('MG.fwType.legacy')),
     },
+    ...(apps.length > 1 && !currentApp
+      ? [{ key: 'app', title: 'App', render: (r: SnRow) => <AppTag code={r.app} /> }]
+      : []),
     { key: 'batch', title: t('MG.sn.batch'), render: (r) => r.batch || '—' },
     {
       key: 'state',
@@ -196,6 +210,9 @@ export const SnManagement = () => {
     if (confirm.kind === 'state') {
       const r = await mgCall('sn/set_state', { sns, sale_state: confirm.value });
       toast.success(t('MG.sn.stateChanged', { n: r.changed }));
+    } else if (confirm.kind === 'app') {
+      const r = await mgCall('sn/set_app', { sns, app: confirm.value });
+      toast.success(t('MG.sn.appChanged', { n: r.changed }));
     } else if (confirm.kind === 'provision') {
       const r = await mgCall('sn/provision', { sns });
       setCreds(r.items);
@@ -292,6 +309,20 @@ export const SnManagement = () => {
             <Button size="sm" variant="outline" onClick={() => setConfirm({ kind: 'provision' })}>
               <KeyRound /> {t('MG.sn.provision')}
             </Button>
+            {canMoveApp && (
+              <Select value="" onValueChange={(v) => setConfirm({ kind: 'app', value: v })}>
+                <SelectTrigger className="h-8 w-36" aria-label={t('MG.sn.moveApp')}>
+                  <SelectValue placeholder={t('MG.sn.moveApp')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {apps.map((a) => (
+                    <SelectItem key={a.code} value={a.code}>
+                      {a.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
             <Button size="sm" variant="ghost" onClick={() => setConfirm({ kind: 'delete' })}>
               {t('MG.common.delete')}
             </Button>
@@ -320,16 +351,23 @@ export const SnManagement = () => {
         title={
           confirm?.kind === 'state'
             ? t('MG.sn.confirmState', { n: sns.length, state: t(`MG.saleState.${confirm.value}`) })
-            : confirm?.kind === 'provision'
-              ? t('MG.sn.confirmProvision', { n: sns.length })
-              : t('MG.sn.confirmDelete', { n: sns.length })
+            : confirm?.kind === 'app'
+              ? t('MG.sn.confirmApp', {
+                  n: sns.length,
+                  app: apps.find((a) => a.code === confirm.value)?.name || confirm.value,
+                })
+              : confirm?.kind === 'provision'
+                ? t('MG.sn.confirmProvision', { n: sns.length })
+                : t('MG.sn.confirmDelete', { n: sns.length })
         }
         description={
           confirm?.kind === 'state'
             ? t(`MG.sn.stateHint.${confirm.value}`)
-            : confirm?.kind === 'provision'
-              ? t('MG.sn.provisionHint')
-              : t('MG.sn.deleteHint')
+            : confirm?.kind === 'app'
+              ? t('MG.sn.appHint')
+              : confirm?.kind === 'provision'
+                ? t('MG.sn.provisionHint')
+                : t('MG.sn.deleteHint')
         }
         run={runConfirm}
       />
@@ -420,6 +458,10 @@ function ImportDialog({
   const [text, setText] = useState('');
   const [batch, setBatch] = useState('');
   const [saleState, setSaleState] = useState('unsold');
+  const { me, app: currentApp } = useMgSession();
+  const apps = me?.apps || [];
+  const [appPick, setAppPick] = useState('');
+  const appCode = appPick || currentApp?.code || apps[0]?.code || '';
   const [check, setCheck] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
   const rows = useMemo(() => parseSnText(text), [text]);
@@ -430,6 +472,7 @@ function ImportDialog({
       const r = await mgCall('sn/import', {
         rows,
         batch: batch.trim(),
+        app: appCode || undefined,
         sale_state: saleState,
         dry_run: dry,
       });
@@ -489,6 +532,26 @@ function ImportDialog({
             className="w-56"
             maxLength={64}
           />
+          {apps.length > 1 && (
+            <Select
+              value={appCode}
+              onValueChange={(v) => {
+                setAppPick(v);
+                setCheck(null);
+              }}
+            >
+              <SelectTrigger className="w-40" aria-label="App">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {apps.map((a) => (
+                  <SelectItem key={a.code} value={a.code}>
+                    {a.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
           <Select value={saleState} onValueChange={setSaleState}>
             <SelectTrigger className="w-44">
               <SelectValue />

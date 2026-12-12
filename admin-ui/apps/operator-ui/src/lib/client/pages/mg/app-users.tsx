@@ -5,6 +5,8 @@ import { useTranslate } from '@refinedev/core';
 import { Button } from '@lib/client/components/ui/button';
 import { Badge } from '@lib/client/components/ui/badge';
 import { fmtTime, mgCall, useMg } from '@lib/client/mg/api';
+import { AppTag } from '@lib/client/mg/app-switcher';
+import { useMgSession } from '@lib/client/mg/session';
 import {
   ConfirmAction,
   type MgColumn,
@@ -28,6 +30,7 @@ interface AppUser {
   sessions: number;
   last_login: string | null;
   chargers: { sn: string; role: string; name: string }[];
+  app?: string;
 }
 
 export const AppUsers = () => {
@@ -39,6 +42,8 @@ export const AppUsers = () => {
     kind: 'disable' | 'enable' | 'logout';
   }>(null);
   const list = useMg<{ total: number; rows: AppUser[] }>('users/list', { q, page, limit: LIMIT });
+  const { me, app: currentApp } = useMgSession();
+  const showApp = (me?.apps.length || 0) > 1 && !currentApp;
 
   const columns: MgColumn<AppUser>[] = [
     { key: 'uid', title: 'UID', render: (u) => <span className="font-mono">{u.uid}</span> },
@@ -54,6 +59,9 @@ export const AppUsers = () => {
         </div>
       ),
     },
+    ...(showApp
+      ? [{ key: 'app', title: 'App', render: (u: AppUser) => <AppTag code={u.app} /> }]
+      : []),
     {
       key: 'state',
       title: t('MG.common.status'),

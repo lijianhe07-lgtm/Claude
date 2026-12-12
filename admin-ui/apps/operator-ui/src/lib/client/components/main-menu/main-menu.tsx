@@ -18,6 +18,10 @@ import {
   ScanBarcode,
   Smartphone,
   Home,
+  KeyRound,
+  LayoutGrid,
+  PlugZap,
+  UserCog,
   MapPin,
   Receipt,
   TriangleAlert,
@@ -35,6 +39,9 @@ import { useTranslate } from '@refinedev/core';
 import { ActionType, ResourceType } from '@lib/utils/access-types';
 import { useCanAccessList } from '@lib/client/hooks/use-can-access-list';
 import config from '@lib/utils/config';
+import { useMgSession } from '@lib/client/mg/session';
+import { AppSwitcher } from '@lib/client/mg/app-switcher';
+import { ChangePasswordDialog } from '@lib/client/mg/change-password';
 
 export enum MenuSection {
   OVERVIEW = 'overview',
@@ -51,6 +58,10 @@ export enum MenuSection {
   FIRMWARE = 'firmware',
   APP_USERS = 'app-users',
   OP_LOG = 'op-log',
+  // Scoped charger list for customer (operator) accounts, and super-admin pages
+  CHARGERS = 'chargers',
+  ACCOUNTS = 'accounts',
+  APPS = 'apps',
 }
 
 export interface MainMenuProps {
@@ -72,7 +83,14 @@ interface MenuItem {
 }
 
 // Sidebar groups, in display order.
-const MENU_GROUPS = ['monitoring', 'devices', 'chargemax', 'business', 'roaming'] as const;
+const MENU_GROUPS = [
+  'monitoring',
+  'devices',
+  'chargemax',
+  'business',
+  'roaming',
+  'system',
+] as const;
 type MenuGroup = (typeof MENU_GROUPS)[number];
 
 export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMenuProps) => {
@@ -80,6 +98,9 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const translate = useTranslate();
+  const { me, app, can } = useMgSession();
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false);
+  const brand = app && app.code !== 'chargemax' ? app : null;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -136,7 +157,13 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       label: translate('Authorizations.Authorizations'),
       icon: <Clipboard className="size-5" />,
     },
-    // ChargeMAX business
+    {
+      key: `/${MenuSection.CHARGERS}`,
+      group: 'devices',
+      label: translate('MG.menu.chargers'),
+      icon: <PlugZap className="size-5" />,
+    },
+    // App business (ChargeMAX and white-label apps)
     {
       key: `/${MenuSection.SN}`,
       group: 'chargemax',
@@ -183,12 +210,29 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       label: translate('TenantPartners.TenantPartners'),
       icon: <Users className="size-5" />,
     },
-  ].filter((item) => !config.hiddenMenus.includes(item.key.slice(1))) as MenuItem[];
+    // System (super admin only)
+    {
+      key: `/${MenuSection.ACCOUNTS}`,
+      group: 'system',
+      label: translate('MG.menu.accounts'),
+      icon: <UserCog className="size-5" />,
+    },
+    {
+      key: `/${MenuSection.APPS}`,
+      group: 'system',
+      label: translate('MG.menu.apps'),
+      icon: <LayoutGrid className="size-5" />,
+    },
+  ].filter(
+    (item) => !config.hiddenMenus.includes(item.key.slice(1)) && can(item.key.slice(1)),
+  ) as MenuItem[];
 
-  const { items: mainMenuItems, isResolved: menuResolved } = useCanAccessList(
-    allMenuItems,
-    ActionType.LIST,
-  );
+  const coreAccess = useCanAccessList(allMenuItems, ActionType.LIST);
+  // Accounts without the upstream pages never talk to the CitrineOS core, so its permission
+  // list is neither needed nor (behind the production proxy) reachable for them.
+  const scopedOnly = !!me && !me.perms.includes('full');
+  const mainMenuItems = scopedOnly ? allMenuItems : coreAccess.items;
+  const menuResolved = scopedOnly || coreAccess.isResolved;
 
   return (
     <>
@@ -201,8 +245,9 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       >
         {/* Logo Section */}
         <div className="min-h-[84px] flex items-center justify-center px-4">
-          <Logo collapsed={collapsed} />
+          <Logo collapsed={collapsed} brand={brand} />
         </div>
+        {!collapsed && <AppSwitcher />}
 
         {/* Main Navigation */}
         {/* Scrolls when the window is very short, but never shows a scrollbar. */}
@@ -268,6 +313,18 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
           >
             <HelpCircle className="size-4" />
           </Button>
+          {me && me.account.id !== 'root' && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-8 text-muted-foreground"
+              onClick={() => setIsPasswordOpen(true)}
+              title={`${me.account.email} · ${translate('MG.account.changePassword')}`}
+              aria-label={translate('MG.account.changePassword')}
+            >
+              <KeyRound className="size-4" />
+            </Button>
+          )}
           <LogoutButton expanded={false} compact />
         </div>
 
@@ -288,6 +345,7 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
         </Button>
       </aside>
       <ConnectionModal open={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
+      <ChangePasswordDialog open={isPasswordOpen} onOpenChange={setIsPasswordOpen} />
     </>
   );
 };

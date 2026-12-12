@@ -100,6 +100,36 @@ async function refreshAccessToken(token: any) {
 /**
  * Defaults to Generic Auth Provider if Keycloak is not configured.
  */
+/**
+ * Sign-in for admin accounts stored in mg-app-api (ChargeMAX sub-accounts). Server-side only.
+ */
+async function mgAccountLogin(email: string, password: string) {
+  const base = process.env.MG_APP_API_URL;
+  const svcToken = process.env.MG_ADMIN_SVC_TOKEN;
+  if (!base || !svcToken || !email || !password) return null;
+  try {
+    const res = await fetch(`${base.replace(/\/+$/, '')}/admin/svc/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${svcToken}` },
+      body: JSON.stringify({ email, password }),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15_000),
+    });
+    const body = await res.json().catch(() => null);
+    const a = body?.data?.account;
+    if (!res.ok || !a?.id) return null;
+    return {
+      id: `mg-${a.id}`,
+      name: a.name || a.email,
+      email: a.email,
+      roles: ['admin'],
+      mgAccount: String(a.id),
+    } as any;
+  } catch {
+    return null;
+  }
+}
+
 const getProvider = () => {
   if (authProvider === 'keycloak') {
     return KeycloakProvider({
@@ -127,10 +157,11 @@ const getProvider = () => {
           credentials.username === config.adminEmail &&
           credentials.password === config.adminPassword
         ) {
-          return genericAdminUser;
-        } else {
-          return null;
+          // Built-in super admin from the server configuration
+          return { ...genericAdminUser, mgAccount: 'root' } as any;
         }
+        // Sub-accounts (staff, manufacturers, customer operators) live in mg-app-api
+        return credentials ? mgAccountLogin(credentials.username, credentials.password) : null;
       },
     });
   }
@@ -157,7 +188,9 @@ const authOptions: AuthOptions = {
       // Default to overview page for any other case
       return `${baseUrl}/overview`;
     },
-    async jwt({ token, account }) {
+    async jwt({ token, account, user }) {
+      // ChargeMAX admin account behind this session ('root' = built-in admin)
+      if (user && (user as any).mgAccount) token.mgAccount = (user as any).mgAccount;
       // Initial sign in - store Keycloak tokens in JWT
       if (account) {
         token.accessToken = account.access_token;
@@ -203,6 +236,7 @@ const authOptions: AuthOptions = {
         (session.user as any).sub = token.sub;
         (session.user as any).roles = token.roles;
         (session.user as any).tenantId = token.tenantId;
+        (session.user as any).mgAccount = token.mgAccount;
       }
       (session as any).accessToken = token.accessToken;
       (session as any).idToken = token.idToken;

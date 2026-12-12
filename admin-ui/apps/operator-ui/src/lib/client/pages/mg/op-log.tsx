@@ -41,7 +41,8 @@ const KNOWN_ACTIONS = new Set(
     'ota:pause ota:resume ota:cancel reclaim:approve reclaim:reject reclaim:request sn:delete sn:import sn:provision sn:set_state ' +
     'sn:update user:disable user:enable user:logout_all app:bind app:unbind app:start app:stop app:set_current app:reboot ' +
     'app:set_work_mode app:set_card app:price app:offline_ok app:share_code app:member_ctrl app:smart_stop app:delete_account ' +
-    'bind:admin_bind ocpp:change_config station:purge'
+    'bind:admin_bind ocpp:change_config station:purge sn:set_app brand:create brand:update brand:delete account:login ' +
+    'account:create account:update account:set_password account:disable account:enable account:delete account:change_password'
   ).split(' '),
 );
 

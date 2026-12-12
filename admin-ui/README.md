@@ -82,3 +82,10 @@ core 发新版后，把新标签的 `apps/operator-ui` 和 `packages/types` 与�
 | `MG_ADMIN_SVC_TOKEN` | 服务令牌，至少 32 位，必须和 mg-app-api 的同名变量一致 |
 
 没配置或 mg-app-api 还没升级时，页面会提示"业务接口还没有接通"，其他页面不受影响。mg-app-api 一侧需要带 `biz.mjs` / `sn.mjs` 的版本。
+
+## Multiple apps (white label) and sub-accounts
+
+- **Apps**: each app (ChargeMAX, NYelectric, …) is a brand on the same backend. Chargers and app users belong to one app. The sidebar selector filters every business page to one app and re-skins the UI with that app's colours and logo (`/apps`, super admin only).
+- **Accounts** (`/accounts`, super admin only): sub-accounts stored in mg-app-api with a type (super, staff, manufacturer, customer operator), visible apps, pages, read-only flag and batch prefixes. The admin from the environment variables stays the built-in super admin.
+- Sign-in tries the built-in admin first, then mg-app-api (`/admin/svc/auth/login`, server side only). `/api/mg/*` forwards the account id and the selected app; mg-app-api loads the permissions on every request and filters the data.
+- Accounts limited to apps or batches cannot use the upstream pages (Hasura and the core API cannot be filtered). In production the reverse proxy must enforce this: send its auth sub-request for `/v1/graphql` and `/core/*` to `GET /api/mg-gate` (204 allow, 401 not logged in, 403 limited account).

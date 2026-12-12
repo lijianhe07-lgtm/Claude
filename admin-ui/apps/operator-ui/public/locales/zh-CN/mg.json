@@ -5,7 +5,10 @@
       "bindings": "绑定与分享",
       "firmware": "固件升级",
       "appUsers": "App 用户",
-      "opLog": "操作日志"
+      "opLog": "操作日志",
+      "chargers": "我的充电桩",
+      "accounts": "账号管理",
+      "apps": "App 管理"
     },
     "common": {
       "all": "全部",
@@ -36,7 +39,10 @@
     "errors": {
       "not_configured": "业务接口还没有接通：需要在服务器上给管理后台和 mg-app-api 配置同一个 MG_ADMIN_SVC_TOKEN，并升级 mg-app-api。",
       "unreachable": "连不上 mg-app-api 服务，请稍后重试。",
-      "login_required": "登录已过期，请重新登录。"
+      "login_required": "登录已过期，请重新登录。",
+      "forbidden": "这个账号没有权限做这个操作。",
+      "readonly": "这是只读账号，不能修改数据。",
+      "account_disabled": "账号已被停用，请联系管理员。"
     },
     "saleState": {
       "unsold": "未售",
@@ -156,7 +162,11 @@
       "members": "绑定用户",
       "noBinds": "无",
       "note": "备注",
-      "recentLog": "最近操作"
+      "recentLog": "最近操作",
+      "moveApp": "划归 App",
+      "appChanged": "已调整 {n} 台",
+      "confirmApp": "把选中的 {n} 台划归 {app}？",
+      "appHint": "划归后，这些桩只能被该 App 的用户绑定，也只出现在该 App 的数据里。已被用户绑定的桩需要先解绑。"
     },
     "binds": {
       "title": "绑定与分享",
@@ -327,7 +337,19 @@
       "app_delete_account": "注销账号",
       "bind_admin_bind": "后台绑定用户",
       "ocpp_change_config": "下发 OCPP 配置",
-      "station_purge": "删除充电桩"
+      "station_purge": "删除充电桩",
+      "sn_set_app": "调整 App 归属",
+      "brand_create": "新建 App",
+      "brand_update": "修改 App",
+      "brand_delete": "删除 App",
+      "account_login": "后台账号登录",
+      "account_create": "新建后台账号",
+      "account_update": "修改后台账号权限",
+      "account_set_password": "重置后台账号密码",
+      "account_disable": "停用后台账号",
+      "account_enable": "恢复后台账号",
+      "account_delete": "删除后台账号",
+      "account_change_password": "修改自己的密码"
     },
     "station": {
       "tab": "用户与配置",
@@ -387,6 +409,102 @@
       "deleteType": "请输入 {sn} 以确认",
       "deleteConfirm": "永久删除",
       "deleted": "已删除 {sn}"
+    },
+    "app": {
+      "switch": "切换 App",
+      "all": "全部 App",
+      "title": "App 管理",
+      "description": "每个 App 是一个品牌：同一套后台和接口，只是名称、颜色和图标不同。每台桩和每个 App 用户都归属一个 App。",
+      "name": "名称",
+      "primary": "主色（浅色模式）",
+      "primaryDark": "主色（深色模式）",
+      "chargers": "充电桩",
+      "users": "App 用户",
+      "edit": "修改",
+      "create": "新建 App",
+      "codePlaceholder": "代码，如 nyelectric",
+      "formHint": "在侧边栏切换到这个 App 时，后台会换成它的颜色和图标。代码创建后不能修改，App 端请求时要带上这个代码。",
+      "logo": "图标",
+      "logoHint": "图标支持 PNG、JPG、WebP，150 KB 以内，建议用横版透明底图。不上传时用名称文字代替。",
+      "logoType": "图标请上传 PNG、JPG 或 WebP 图片",
+      "logoSize": "图标太大，请压缩到 150 KB 以内",
+      "removeLogo": "移除图标",
+      "confirmDelete": "删除 App「{name}」？",
+      "deleteHint": "只有名下没有充电桩和用户的 App 才能删除。",
+      "integrationHint": "接入方式：换皮 App 使用同一个服务器地址，在注册、登录、找回密码的请求里带上 app 代码（请求体 app 字段或请求头 X-MG-App）。不带的请求按 ChargeMAX 处理。"
+    },
+    "account": {
+      "title": "账号管理",
+      "description": "给同事、生产厂家和客户开后台子账号，并限定每个账号能看哪些 App、能进哪些页面。修改权限或停用账号立即生效。",
+      "email": "登录邮箱",
+      "password": "初始密码",
+      "name": "名称",
+      "namePlaceholder": "公司或姓名（选填）",
+      "role": "账号类型",
+      "apps": "可见 App",
+      "allApps": "全部 App",
+      "perms": "可进页面",
+      "everything": "全部页面",
+      "readonly": "只读",
+      "readonlyHint": "只能查看，不能修改任何数据",
+      "batch": "批次前缀",
+      "batchPlaceholder": "如 FACTORY-A，多个用逗号分隔（选填）",
+      "batchHint": "填了以后，这个账号只能看到批次号以这些前缀开头的充电桩。",
+      "batchOnly": "仅批次 {v}",
+      "appsRequired": "客户运营账号必须至少勾选一个 App，它只能看到这些 App 的桩、用户和记录。",
+      "appsHint": "不勾选表示不限制 App。",
+      "scopedHint": "限定了 App 或批次的账号不能进原生监控页面和固件升级，因为这些页面无法按范围过滤数据。",
+      "note": "备注",
+      "status": "状态",
+      "enabled": "正常",
+      "disabled": "已停用",
+      "enable": "恢复",
+      "disable": "停用",
+      "lastLogin": "最近登录",
+      "create": "新建账号",
+      "edit": "修改账号",
+      "empty": "还没有子账号",
+      "formHint": "密码至少 10 位，请通过安全的方式告知对方，对方登录后可以自己修改。",
+      "resetPassword": "重置密码",
+      "resetHint": "给 {email} 设置一个新密码。",
+      "confirmDelete": "删除账号 {email}？",
+      "deleteHint": "删除后该账号立即无法登录，操作日志里的记录会保留。",
+      "changePassword": "修改密码",
+      "passwordRule": "至少 10 位",
+      "currentPassword": "当前密码",
+      "newPassword": "新密码",
+      "repeatPassword": "再输入一次新密码",
+      "mismatch": "两次输入的新密码不一致",
+      "passwordChanged": "密码已修改"
+    },
+    "accountRole": {
+      "super": "超级管理员",
+      "staff": "内部员工",
+      "manufacturer": "生产厂家",
+      "operator": "客户运营"
+    },
+    "accountRoleHint": {
+      "super": "能进全部页面、看全部 App，并且可以管理账号和 App。",
+      "staff": "自己公司的同事：不限 App，能进哪些页面按下面勾选。",
+      "manufacturer": "代工厂等外部生产方：默认只能进 SN 管理和产线管理，可以再限定 App 和批次。",
+      "operator": "客户的运营人员：只能管理所选 App 名下的充电桩、绑定和 App 用户。"
+    },
+    "perm": {
+      "full": "原生监控页面（总览、充电桩、站点、授权、充电记录、资费）",
+      "stations": "充电桩管理（用户绑定、OCPP 配置）",
+      "sn": "SN 管理",
+      "bindings": "绑定与分享",
+      "firmware": "固件升级",
+      "app_users": "App 用户",
+      "oplog": "操作日志",
+      "factory": "产线管理"
+    },
+    "chargers": {
+      "title": "我的充电桩",
+      "description": "名下的全部充电桩。点开一台可以查看在线状态、绑定的用户，并下发 OCPP 配置。",
+      "empty": "名下还没有充电桩",
+      "manage": "充电桩管理",
+      "manageHint": "用户绑定和 OCPP 配置"
     }
   }
 }

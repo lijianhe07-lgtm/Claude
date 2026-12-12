@@ -8,7 +8,8 @@ import authOptions from '@app/api/auth/[...nextauth]/options';
 
 export const dynamic = 'force-dynamic';
 
-const NAME_RE = /^[a-z_]+(\/[a-z_]+)?$/;
+// auth/login is called by the sign-in code on the server only, never through this route.
+const NAME_RE = /^(?!auth\/)[a-z_]+(\/[a-z_]+)?$/;
 const json = (status: number, body: unknown) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -42,6 +43,11 @@ export async function POST(req: Request, ctx: { params: Promise<{ path: string[]
       session.user.name ||
       'admin',
   ).slice(0, 100);
+  const account = /^\d+$/.test(String(session.user.mgAccount ?? ''))
+    ? String(session.user.mgAccount)
+    : 'root';
+  const app =
+    (req.headers.get('cookie') || '').match(/(?:^|;\s*)mg_app=([a-z0-9_-]{1,32})/)?.[1] ?? '';
   try {
     const upstream = await fetch(`${base.replace(/\/+$/, '')}/admin/svc/${name}`, {
       method: 'POST',
@@ -49,6 +55,10 @@ export async function POST(req: Request, ctx: { params: Promise<{ path: string[]
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         'X-MG-Actor': encodeURIComponent(actor),
+        // Which admin account this is ('root' = the built-in admin from the server configuration) and
+        // which app the UI is currently filtered to. mg-app-api loads the account's permissions itself.
+        'X-MG-Account': account,
+        'X-MG-App': app,
       },
       body: (await req.text()) || '{}',
       cache: 'no-store',

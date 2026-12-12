@@ -5,7 +5,10 @@
       "bindings": "Binding & sharing",
       "firmware": "Firmware / OTA",
       "appUsers": "App users",
-      "opLog": "Operation log"
+      "opLog": "Operation log",
+      "chargers": "My chargers",
+      "accounts": "Accounts",
+      "apps": "Apps"
     },
     "common": {
       "all": "All",
@@ -36,7 +39,10 @@
     "errors": {
       "not_configured": "The business API is not connected yet: set the same MG_ADMIN_SVC_TOKEN for the admin UI and mg-app-api on the server and upgrade mg-app-api.",
       "unreachable": "Cannot reach the mg-app-api service. Try again later.",
-      "login_required": "Your session has expired. Please sign in again."
+      "login_required": "Your session has expired. Please sign in again.",
+      "forbidden": "This account is not allowed to do that.",
+      "readonly": "This is a read-only account; it cannot change data.",
+      "account_disabled": "This account has been disabled. Please contact the administrator."
     },
     "saleState": {
       "unsold": "Unsold",
@@ -156,7 +162,11 @@
       "members": "Bound users",
       "noBinds": "None",
       "note": "Note",
-      "recentLog": "Recent activity"
+      "recentLog": "Recent activity",
+      "moveApp": "Move to app",
+      "appChanged": "{n} chargers moved",
+      "confirmApp": "Move the {n} selected chargers to {app}?",
+      "appHint": "After the move only users of that app can bind these chargers, and they only show up in that app's data. Chargers already bound to a user must be unbound first."
     },
     "binds": {
       "title": "Binding & sharing",
@@ -327,7 +337,19 @@
       "app_delete_account": "Delete account",
       "bind_admin_bind": "Bind user (admin)",
       "ocpp_change_config": "Send OCPP configuration",
-      "station_purge": "Delete charger"
+      "station_purge": "Delete charger",
+      "sn_set_app": "Move to app",
+      "brand_create": "Create app",
+      "brand_update": "Update app",
+      "brand_delete": "Delete app",
+      "account_login": "Admin sign-in",
+      "account_create": "Create admin account",
+      "account_update": "Update admin account",
+      "account_set_password": "Reset admin password",
+      "account_disable": "Disable admin account",
+      "account_enable": "Enable admin account",
+      "account_delete": "Delete admin account",
+      "account_change_password": "Change own password"
     },
     "station": {
       "tab": "Users & configuration",
@@ -387,6 +409,102 @@
       "deleteType": "Type {sn} to confirm",
       "deleteConfirm": "Delete permanently",
       "deleted": "Deleted {sn}"
+    },
+    "app": {
+      "switch": "Switch app",
+      "all": "All apps",
+      "title": "Apps",
+      "description": "Each app is a brand: same backend and API, different name, colours and logo. Every charger and every app user belongs to one app.",
+      "name": "Name",
+      "primary": "Primary colour (light)",
+      "primaryDark": "Primary colour (dark)",
+      "chargers": "Chargers",
+      "users": "App users",
+      "edit": "Edit",
+      "create": "New app",
+      "codePlaceholder": "Code, e.g. nyelectric",
+      "formHint": "When this app is selected in the sidebar, the admin UI takes its colours and logo. The code cannot be changed later; the mobile app sends it with its requests.",
+      "logo": "Logo",
+      "logoHint": "PNG, JPG or WebP up to 150 KB; a wide image with a transparent background works best. Without a logo the name is shown as text.",
+      "logoType": "Please upload a PNG, JPG or WebP image",
+      "logoSize": "The image is too large; keep it under 150 KB",
+      "removeLogo": "Remove logo",
+      "confirmDelete": "Delete app \"{name}\"?",
+      "deleteHint": "Only an app without chargers and users can be deleted.",
+      "integrationHint": "Integration: a white-label app uses the same server and sends its app code with register, login and password-reset requests (body field app or header X-MG-App). Requests without it are treated as ChargeMAX."
+    },
+    "account": {
+      "title": "Accounts",
+      "description": "Create admin sub-accounts for colleagues, manufacturers and customers, and limit which apps and pages each can see. Changes take effect immediately.",
+      "email": "Sign-in email",
+      "password": "Initial password",
+      "name": "Name",
+      "namePlaceholder": "Company or person (optional)",
+      "role": "Account type",
+      "apps": "Visible apps",
+      "allApps": "All apps",
+      "perms": "Pages",
+      "everything": "All pages",
+      "readonly": "Read-only",
+      "readonlyHint": "Can view but not change any data",
+      "batch": "Batch prefixes",
+      "batchPlaceholder": "e.g. FACTORY-A, comma separated (optional)",
+      "batchHint": "When set, the account only sees chargers whose batch starts with one of these prefixes.",
+      "batchOnly": "Batches {v} only",
+      "appsRequired": "A customer account needs at least one app; it only sees chargers, users and records of those apps.",
+      "appsHint": "None selected means no app limit.",
+      "scopedHint": "Accounts limited to apps or batches cannot open the upstream monitoring pages or firmware updates, because those cannot be filtered.",
+      "note": "Note",
+      "status": "Status",
+      "enabled": "Active",
+      "disabled": "Disabled",
+      "enable": "Enable",
+      "disable": "Disable",
+      "lastLogin": "Last sign-in",
+      "create": "New account",
+      "edit": "Edit account",
+      "empty": "No sub-accounts yet",
+      "formHint": "Passwords need at least 10 characters. Share it over a safe channel; the user can change it after signing in.",
+      "resetPassword": "Reset password",
+      "resetHint": "Set a new password for {email}.",
+      "confirmDelete": "Delete account {email}?",
+      "deleteHint": "The account can no longer sign in. Its entries in the operation log are kept.",
+      "changePassword": "Change password",
+      "passwordRule": "At least 10 characters",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "repeatPassword": "Repeat new password",
+      "mismatch": "The two new passwords do not match",
+      "passwordChanged": "Password changed"
+    },
+    "accountRole": {
+      "super": "Super admin",
+      "staff": "Staff",
+      "manufacturer": "Manufacturer",
+      "operator": "Customer operator"
+    },
+    "accountRoleHint": {
+      "super": "All pages, all apps, and can manage accounts and apps.",
+      "staff": "Your own colleagues: no app limit, pages as ticked below.",
+      "manufacturer": "External production partners: SN management and production by default; can be limited to apps and batches.",
+      "operator": "A customer's operations staff: manages only the chargers, bindings and app users of the selected apps."
+    },
+    "perm": {
+      "full": "Upstream monitoring pages (overview, stations, locations, authorizations, transactions, tariffs)",
+      "stations": "Charger management (user binding, OCPP configuration)",
+      "sn": "SN management",
+      "bindings": "Bindings & sharing",
+      "firmware": "Firmware updates",
+      "app_users": "App users",
+      "oplog": "Operation log",
+      "factory": "Production"
+    },
+    "chargers": {
+      "title": "My chargers",
+      "description": "All chargers of your app. Open one to see its status and bound users, and to send OCPP configuration.",
+      "empty": "No chargers yet",
+      "manage": "Charger management",
+      "manageHint": "User binding and OCPP configuration"
     }
   }
 }

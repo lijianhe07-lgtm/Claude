@@ -13,6 +13,8 @@ import {
   SelectValue,
 } from '@lib/client/components/ui/select';
 import { fmtTime, mgCall, useMg } from '@lib/client/mg/api';
+import { AppTag } from '@lib/client/mg/app-switcher';
+import { useMgSession } from '@lib/client/mg/session';
 import {
   ConfirmAction,
   type MgColumn,
@@ -38,6 +40,7 @@ interface Member {
   kwh_limit: number;
 }
 interface BindRow {
+  app?: string;
   sn: string;
   model: string;
   gen: string;
@@ -78,6 +81,8 @@ export const Bindings = () => {
     binds.reload();
     reclaims.reload();
   };
+  const { me, app: currentApp } = useMgSession();
+  const showApp = (me?.apps.length || 0) > 1 && !currentApp;
 
   const bindCols: MgColumn<BindRow>[] = [
     {
@@ -90,6 +95,9 @@ export const Bindings = () => {
         </div>
       ),
     },
+    ...(showApp
+      ? [{ key: 'app', title: 'App', render: (r: BindRow) => <AppTag code={r.app} /> }]
+      : []),
     { key: 'online', title: t('MG.common.status'), render: (r) => <OnlineDot online={r.online} /> },
     {
       key: 'members',

@@ -6,6 +6,7 @@
 // charger's answer and writes the operation log.
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useMgSession } from '@lib/client/mg/session';
 import { useTranslate } from '@refinedev/core';
 import { Loader2, Pencil, Trash2, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
@@ -126,6 +127,9 @@ export const StationManage = ({ sn }: { sn: string }) => {
   const t = useTranslate();
   const errText = useMgErrorText();
   const router = useRouter();
+  const { me } = useMgSession();
+  // Wiping a charger is for super admins only (the server enforces it as well).
+  const canPurge = !me || me.is_super;
   const info = useMg<StationInfo>('station/info', { sn });
   const { reload } = info;
   const st = info.data;
@@ -428,21 +432,23 @@ export const StationManage = ({ sn }: { sn: string }) => {
       </Section>
 
       {/* ---------- delete ---------- */}
-      <Section title={t('MG.station.dangerTitle')} hint={t('MG.station.dangerHint')}>
-        <div>
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => {
-              setDelText('');
-              setDelOpen(true);
-            }}
-          >
-            <Trash2 className="size-4" />
-            {t('MG.station.delete')}
-          </Button>
-        </div>
-      </Section>
+      {canPurge && (
+        <Section title={t('MG.station.dangerTitle')} hint={t('MG.station.dangerHint')}>
+          <div>
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => {
+                setDelText('');
+                setDelOpen(true);
+              }}
+            >
+              <Trash2 className="size-4" />
+              {t('MG.station.delete')}
+            </Button>
+          </div>
+        </Section>
+      )}
 
       {/* bind dialog */}
       <Dialog open={bindOpen} onOpenChange={(o) => !binding && setBindOpen(o)}>

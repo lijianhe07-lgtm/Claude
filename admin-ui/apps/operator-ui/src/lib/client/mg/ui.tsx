@@ -32,7 +32,14 @@ import { mgCall } from './api';
 export function useMgErrorText() {
   const t = useTranslate();
   return (e: string) =>
-    ['not_configured', 'unreachable', 'login required'].includes(e)
+    [
+      'not_configured',
+      'unreachable',
+      'login required',
+      'forbidden',
+      'readonly',
+      'account_disabled',
+    ].includes(e)
       ? t(`MG.errors.${e.replace(' ', '_')}`)
       : e;
 }
