@@ -120,6 +120,10 @@ interface Tables {
   comms: Record<string, string>;
   dlbs: Record<string, string>;
   plugs: Record<string, string>;
+  classes: Record<string, string>;
+  // Values added in the admin UI (the built-in ones can't be changed) and the codes still unused, per field.
+  custom: Record<string, Record<string, string>>;
+  free: Record<string, string[]>;
 }
 interface Steps {
   actions: Record<string, string>;
@@ -723,16 +727,19 @@ function ProfileDialog({
   const tb = tables.data;
   const cls = form.prefix[0]?.[0];
   // The SN prefix is never typed: it is put together from the SN definition table (kept in mg-app-api's sn.mjs).
-  const parts: [string, Record<string, string>][] = tb
+  const dc = cls === '3' || cls === '4';
+  // [select key, options, field name in the SN table ('' = fixed list, no new values)]
+  const parts: [string, Record<string, string>, string][] = tb
     ? [
-        ['model', tb.models],
-        ['power', tb.powers],
-        ['std', cls === '3' || cls === '4' ? tb.std_dc : tb.std_ac],
-        ['form', tb.forms],
-        ['comm', tb.comms],
-        ['opt', cls === '2' ? tb.plugs : tb.dlbs],
+        ['model', tb.models, 'models'],
+        ['power', tb.powers, 'powers'],
+        ['std', dc ? tb.std_dc : tb.std_ac, dc ? 'std_dc' : 'std_ac'],
+        ['form', tb.forms, 'forms'],
+        ['comm', tb.comms, ''],
+        ['opt', cls === '2' ? tb.plugs : tb.dlbs, cls === '2' ? 'plugs' : 'dlbs'],
       ]
     : [];
+  const [adding, setAdding] = useState<{ field: string; key: string; i: number } | null>(null);
   const prefix = form.prefix.join('');
   const env = useMemo(() => textToKv(form.env), [form.env]);
   const labelVars = useMemo(() => textToKv(form.labelVars), [form.labelVars]);
@@ -816,29 +823,48 @@ function ProfileDialog({
                 <span className="font-mono font-semibold">{prefix}</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                {parts.map(([key, options], i) => (
-                  <Select
-                    key={key}
-                    value={form.prefix[i]}
-                    onValueChange={(v) => {
-                      const p = form.prefix.slice();
-                      p[i] = v;
-                      set({ prefix: p });
-                    }}
-                  >
-                    <SelectTrigger className="w-full" aria-label={t(`MG.factory.sn.${key}`)}>
-                      <SelectValue placeholder={t(`MG.factory.sn.${key}`)} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {Object.entries(options)
-                        .sort(([a], [b]) => a.localeCompare(b))
-                        .map(([code, name]) => (
-                          <SelectItem key={code} value={code}>
-                            <span className="font-mono">{code}</span> {name}
-                          </SelectItem>
-                        ))}
-                    </SelectContent>
-                  </Select>
+                {parts.map(([key, options, field], i) => (
+                  <div key={key} className="flex gap-1">
+                    <Select
+                      value={form.prefix[i]}
+                      onValueChange={(v) => {
+                        const p = form.prefix.slice();
+                        p[i] = v;
+                        set({ prefix: p });
+                      }}
+                    >
+                      <SelectTrigger
+                        className="min-w-0 flex-1"
+                        aria-label={t(`MG.factory.sn.${key}`)}
+                      >
+                        <SelectValue placeholder={t(`MG.factory.sn.${key}`)} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Object.entries(options)
+                          .sort(([a], [b]) => a.localeCompare(b))
+                          .map(([code, name]) => (
+                            <SelectItem key={code} value={code}>
+                              <span className="font-mono">{code}</span> {name}
+                            </SelectItem>
+                          ))}
+                      </SelectContent>
+                    </Select>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      disabled={!field}
+                      title={
+                        field
+                          ? t('MG.factory.code.add', { f: t(`MG.factory.sn.${key}`) })
+                          : t('MG.factory.code.fixed')
+                      }
+                      aria-label={t('MG.factory.code.add', { f: t(`MG.factory.sn.${key}`) })}
+                      onClick={() => setAdding({ field, key, i })}
+                    >
+                      <Plus className="size-4" />
+                    </Button>
+                  </div>
                 ))}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -969,6 +995,135 @@ function ProfileDialog({
           </Button>
           <Button disabled={!valid} onClick={save}>
             {t('MG.common.save')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+      {adding && tb && (
+        <CodeDialog
+          field={adding.field}
+          label={t(`MG.factory.sn.${adding.key}`)}
+          tables={tb}
+          onClose={() => setAdding(null)}
+          onChanged={(code) => {
+            tables.reload();
+            if (code) {
+              const p = form.prefix.slice();
+              p[adding.i] = code;
+              set({ prefix: p });
+            }
+          }}
+        />
+      )}
+    </Dialog>
+  );
+}
+
+// Add a value to one field of the SN table, on a code that is still unused. Built-in values can't be changed here.
+function CodeDialog({
+  field,
+  label,
+  tables,
+  onClose,
+  onChanged,
+}: {
+  field: string;
+  label: string;
+  tables: Tables;
+  onClose: () => void;
+  onChanged: (code?: string) => void;
+}) {
+  const t = useTranslate();
+  const text = useMgErrorText();
+  const [tb, setTb] = useState(tables);
+  const free = tb.free?.[field] || [];
+  const custom = Object.entries(tb.custom?.[field] || {}).sort(([a], [b]) => a.localeCompare(b));
+  const [code, setCode] = useState(free[0] || '');
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const run = async (fn: string, body: Record<string, string>, picked?: string) => {
+    setBusy(true);
+    try {
+      const r = await mgCall<Tables>(fn, body);
+      setTb(r);
+      toast.success(t('MG.common.done'));
+      onChanged(picked);
+      return r;
+    } catch (e: any) {
+      toast.error(text(String(e?.message || e)));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Dialog open onOpenChange={(o) => !o && !busy && onClose()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{t('MG.factory.code.add', { f: label })}</DialogTitle>
+          <DialogDescription>{t('MG.factory.code.hint', { n: free.length })}</DialogDescription>
+        </DialogHeader>
+        {free.length ? (
+          <div className="grid grid-cols-[150px_1fr] gap-2">
+            <Field label={t('MG.factory.code.code')}>
+              <Select value={code} onValueChange={setCode}>
+                <SelectTrigger className="w-full" aria-label={t('MG.factory.code.code')}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {free.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      <span className="font-mono">{c}</span>
+                      {field === 'models' ? ` ${tb.classes?.[c[0]] || ''}` : ''}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field label={t('MG.factory.code.name')}>
+              <Input
+                value={name}
+                maxLength={40}
+                data-code-name
+                placeholder={t(`MG.factory.code.ph.${field}`)}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </Field>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">{t('MG.factory.code.full')}</p>
+        )}
+        {custom.length > 0 && (
+          <div className="flex flex-col gap-1 text-sm">
+            <span className="text-muted-foreground">{t('MG.factory.code.added')}</span>
+            {custom.map(([c, n]) => (
+              <div key={c} className="flex items-center justify-between rounded border px-2 py-1">
+                <span>
+                  <span className="font-mono">{c}</span> {n}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  disabled={busy}
+                  aria-label={t('MG.common.delete')}
+                  onClick={() => run('factory/code_delete', { field, code: c })}
+                >
+                  <Trash2 className="size-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+        <DialogFooter>
+          <Button variant="outline" disabled={busy} onClick={onClose}>
+            {t('MG.common.close')}
+          </Button>
+          <Button
+            disabled={busy || !code || !name.trim()}
+            onClick={async () => {
+              if (await run('factory/code_save', { field, code, name: name.trim() }, code))
+                onClose();
+            }}
+          >
+            {t('MG.factory.code.save')}
           </Button>
         </DialogFooter>
       </DialogContent>

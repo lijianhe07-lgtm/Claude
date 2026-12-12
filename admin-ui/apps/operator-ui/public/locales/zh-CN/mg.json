@@ -363,7 +363,9 @@
       "factory_op_save": "修改产线账号",
       "factory_passwd": "产线账号改密码",
       "factory_label_save": "修改铭牌标签",
-      "factory_label_delete": "删除铭牌标签"
+      "factory_label_delete": "删除铭牌标签",
+      "factory_code_save": "新增 SN 编码值",
+      "factory_code_delete": "删除 SN 编码值"
     },
     "station": {
       "tab": "用户与配置",
@@ -622,6 +624,26 @@
         "hint": "产线账号只用来登录产线电脑上的刷机工具，不能登录这个管理后台。",
         "formHint": "用户名 2–40 位字母、数字和 _ . @ -；密码至少 10 位。重置密码后该账号在所有电脑上都要重新登录。",
         "namePlaceholder": "用户名，如 line01"
+      },
+      "code": {
+        "add": "新增{f}",
+        "fixed": "这一项的 10 个代码已全部定义，不能再加",
+        "hint": "从还没用过的代码里选一个，起个名字。保存后所有生产模板都能选它，SN 解析也认得。内置的值不能改。还剩 {n} 个空代码。",
+        "code": "代码",
+        "name": "名称",
+        "full": "这一项的代码已经用完了。",
+        "added": "已新增的值（没被模板或充电桩用到的可以删除）",
+        "save": "新增",
+        "ph": {
+          "models": "如 Q5",
+          "powers": "如 4.6 kW",
+          "std_ac": "如 Type 2 带锁",
+          "std_dc": "如 ChaoJi",
+          "forms": "如 三枪带线",
+          "dlbs": "如 DLB · 无线 CT",
+          "plugs": "如 CEE 蓝 63 A",
+          "classes": "如 储能"
+        }
       }
     },
     "label": {

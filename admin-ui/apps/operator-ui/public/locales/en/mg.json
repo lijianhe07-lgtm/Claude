@@ -363,7 +363,9 @@
       "factory_op_save": "Edit line account",
       "factory_passwd": "Line account password change",
       "factory_label_save": "Edit nameplate label",
-      "factory_label_delete": "Delete nameplate label"
+      "factory_label_delete": "Delete nameplate label",
+      "factory_code_save": "Add SN code value",
+      "factory_code_delete": "Delete SN code value"
     },
     "station": {
       "tab": "Users & configuration",
@@ -622,6 +624,26 @@
         "hint": "Line accounts only sign in to the flashing tool on the production PCs; they cannot sign in to this admin UI.",
         "formHint": "User name: 2–40 letters, digits and _ . @ -; password at least 10 characters. After a reset the account must sign in again everywhere.",
         "namePlaceholder": "User name, e.g. line01"
+      },
+      "code": {
+        "add": "Add {f}",
+        "fixed": "All 10 codes of this field are defined; no new values",
+        "hint": "Pick an unused code and name it. Every production template can then select it and SN decoding knows it. Built-in values can't be changed. {n} codes left.",
+        "code": "Code",
+        "name": "Name",
+        "full": "No unused codes are left for this field.",
+        "added": "Added values (deletable while no template or charger uses them)",
+        "save": "Add",
+        "ph": {
+          "models": "e.g. Q5",
+          "powers": "e.g. 4.6 kW",
+          "std_ac": "e.g. Type 2 locking",
+          "std_dc": "e.g. ChaoJi",
+          "forms": "e.g. Triple tethered",
+          "dlbs": "e.g. DLB · wireless CT",
+          "plugs": "e.g. CEE blue 63 A",
+          "classes": "e.g. Storage"
+        }
       }
     },
     "label": {
