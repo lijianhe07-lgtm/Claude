@@ -9,7 +9,8 @@
       "chargers": "My chargers",
       "accounts": "Accounts",
       "apps": "Apps",
-      "factory": "Production"
+      "factory": "Production",
+      "installMap": "Install map"
     },
     "common": {
       "all": "All",
@@ -365,7 +366,9 @@
       "factory_label_save": "Edit nameplate label",
       "factory_label_delete": "Delete nameplate label",
       "factory_code_save": "Add SN code value",
-      "factory_code_delete": "Delete SN code value"
+      "factory_code_delete": "Delete SN code value",
+      "loc_set": "Pin charger location",
+      "loc_clear": "Clear charger location"
     },
     "station": {
       "tab": "Users & configuration",
@@ -699,6 +702,37 @@
         "line": "Line",
         "box": "Box",
         "image": "Image"
+      }
+    },
+    "loc": {
+      "title": "Install map",
+      "description": "Approximate install location of each charger. Positions are inferred, not exact addresses: a manual pin first, then the location the owner agreed to share in the app (about 1 km), then the city of the charger's public IP.",
+      "total": "Chargers",
+      "located": "Located",
+      "place": "Approximate place",
+      "unknown": "Unknown",
+      "source": "Source",
+      "updated": "Updated",
+      "pin": "Pin location",
+      "pinHint": "A manual pin wins over inferred positions. Copy coordinates from any map as: latitude, longitude.",
+      "coordPh": "latitude, longitude, e.g. 40.7128, -74.0060",
+      "cityPh": "City (optional)",
+      "countryPh": "Country",
+      "notePh": "Note (optional)",
+      "clear": "Remove stored locations of this charger",
+      "search": "Search SN, model, city",
+      "filterYes": "Located only",
+      "filterNo": "Unknown only",
+      "country": "Country",
+      "empty": "No chargers",
+      "popupCount": "{n} chargers",
+      "approx": "Larger, fainter dots are coarser (city level, about ± 25 km).",
+      "noIpDb": "No IP city database is installed on the backend; IP-based location is off.",
+      "src": {
+        "manual": "Manual pin",
+        "app": "Shared in app",
+        "net": "Charger network IP",
+        "bind_ip": "IP at binding"
       }
     }
   }

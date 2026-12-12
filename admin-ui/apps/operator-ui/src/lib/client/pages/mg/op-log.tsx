@@ -43,7 +43,7 @@ const KNOWN_ACTIONS = new Set(
     'app:set_work_mode app:set_card app:price app:offline_ok app:share_code app:member_ctrl app:smart_stop app:delete_account ' +
     'bind:admin_bind ocpp:change_config station:purge sn:set_app brand:create brand:update brand:delete account:login ' +
     'account:create account:update account:set_password account:disable account:enable account:delete account:change_password factory:login factory:allocate factory:flash factory:label ' +
-    'factory:fw_upload factory:fw_enable factory:profile_save factory:task_save factory:op_save factory:passwd factory:label_save factory:label_delete factory:code_save factory:code_delete'
+    'factory:fw_upload factory:fw_enable factory:profile_save factory:task_save factory:op_save factory:passwd factory:label_save factory:label_delete factory:code_save factory:code_delete loc:set loc:clear'
   ).split(' '),
 );
 

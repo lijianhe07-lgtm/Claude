@@ -31,6 +31,7 @@ export const SECTION_PERM: Record<string, string> = {
   tariffs: 'full',
   partners: 'full',
   chargers: 'stations',
+  'install-map': 'stations',
   sn: 'sn',
   bindings: 'bindings',
   firmware: 'firmware',

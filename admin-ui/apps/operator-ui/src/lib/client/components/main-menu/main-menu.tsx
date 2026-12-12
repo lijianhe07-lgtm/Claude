@@ -24,6 +24,7 @@ import {
   PlugZap,
   UserCog,
   MapPin,
+  MapPinned,
   Receipt,
   TriangleAlert,
   Users,
@@ -61,6 +62,7 @@ export enum MenuSection {
   OP_LOG = 'op-log',
   // Scoped charger list for customer (operator) accounts, and super-admin pages
   CHARGERS = 'chargers',
+  INSTALL_MAP = 'install-map',
   FACTORY = 'factory',
   ACCOUNTS = 'accounts',
   APPS = 'apps',
@@ -164,6 +166,12 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       group: 'devices',
       label: translate('MG.menu.chargers'),
       icon: <PlugZap className="size-5" />,
+    },
+    {
+      key: `/${MenuSection.INSTALL_MAP}`,
+      group: 'devices',
+      label: translate('MG.menu.installMap'),
+      icon: <MapPinned className="size-5" />,
     },
     // App business (ChargeMAX and white-label apps)
     {

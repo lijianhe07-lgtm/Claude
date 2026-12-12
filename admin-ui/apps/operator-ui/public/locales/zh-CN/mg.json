@@ -9,7 +9,8 @@
       "chargers": "我的充电桩",
       "accounts": "账号管理",
       "apps": "App 管理",
-      "factory": "产线管理"
+      "factory": "产线管理",
+      "installMap": "安装分布"
     },
     "common": {
       "all": "全部",
@@ -365,7 +366,9 @@
       "factory_label_save": "修改铭牌标签",
       "factory_label_delete": "删除铭牌标签",
       "factory_code_save": "新增 SN 编码值",
-      "factory_code_delete": "删除 SN 编码值"
+      "factory_code_delete": "删除 SN 编码值",
+      "loc_set": "标注充电桩位置",
+      "loc_clear": "清除充电桩位置"
     },
     "station": {
       "tab": "用户与配置",
@@ -699,6 +702,37 @@
         "line": "线",
         "box": "方框",
         "image": "图片"
+      }
+    },
+    "loc": {
+      "title": "安装分布",
+      "description": "每台充电桩的大致安装位置。位置是推测出来的，不是精确地址：优先用手工标注，其次是用户在 App 里同意共享的位置（约 1 公里），再其次按充电桩联网的公网 IP 推到城市。",
+      "total": "充电桩",
+      "located": "已知位置",
+      "place": "大致位置",
+      "unknown": "还不知道",
+      "source": "来源",
+      "updated": "更新时间",
+      "pin": "标注位置",
+      "pinHint": "手工标注优先于自动推测。坐标可以从任意地图上复制，格式：纬度, 经度。",
+      "coordPh": "纬度, 经度，如 40.7128, -74.0060",
+      "cityPh": "城市（选填）",
+      "countryPh": "国家代码",
+      "notePh": "备注，如 客户提供的收货地址（选填）",
+      "clear": "清除这台桩的位置记录",
+      "search": "搜索 SN、型号、城市",
+      "filterYes": "只看已知位置",
+      "filterNo": "只看未知位置",
+      "country": "国家",
+      "empty": "没有充电桩",
+      "popupCount": "{n} 台充电桩",
+      "approx": "圆点越大越淡表示范围越粗（城市级，约 ± 25 公里）。",
+      "noIpDb": "后台没有装 IP 城市库，按联网 IP 推测位置的功能暂时不可用。",
+      "src": {
+        "manual": "手工标注",
+        "app": "App 用户共享",
+        "net": "充电桩联网 IP",
+        "bind_ip": "绑定时的 IP"
       }
     }
   }
