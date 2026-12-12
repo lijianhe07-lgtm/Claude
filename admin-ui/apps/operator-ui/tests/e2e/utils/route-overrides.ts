@@ -38,16 +38,10 @@ export async function restoreAllRoutes(page: Page): Promise<void> {
   await page.unrouteAll({ behavior: 'wait' });
 }
 
-// Block Google Maps SDK + Places API requests so the dev server doesn't
-// surface an InvalidKeyMapError overlay that crashes downstream form
-// interactions. Routes return an empty 200 so the SDK's promise resolves
-// quietly rather than rejecting. Used by location/map specs which exercise
-// the form without needing real maps.
-export async function blockGoogleMaps(page: Page): Promise<void> {
-  await page.route('**/maps.googleapis.com/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
-  );
-  await page.route('**/maps.gstatic.com/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
-  );
+// Block Amazon Location map requests (style descriptor, tiles, sprites,
+// glyphs) so specs don't depend on a real API key or the network. MapLibre
+// reports the failed style load on its error event and the form keeps working.
+// Used by location/map specs which exercise the form without needing real maps.
+export async function blockMapRequests(page: Page): Promise<void> {
+  await page.route('**/maps.geo.*.amazonaws.com/**', (route) => route.abort());
 }

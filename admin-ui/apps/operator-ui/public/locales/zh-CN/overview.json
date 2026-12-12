@@ -1,0 +1,24 @@
+{
+  "Overview": {
+    "activeTransactions": "进行中的充电",
+    "chargerActivity": "充电桩活动",
+    "chargerOnlineStatus": "充电桩在线状态",
+    "chargers": "充电桩",
+    "errorLoadingData": "数据加载失败",
+    "plugInSuccessRate": "插枪成功率",
+    "noActiveTransactions": "当前没有进行中的充电。",
+    "noChargersStatus": "当前没有处于 {status} 状态的充电桩。",
+    "viewAllChargers": "查看全部充电桩",
+    "viewAllLocations": "查看全部站点",
+    "viewAllTransactions": "查看全部充电记录",
+    "viewAll": "查看全部",
+    "faultedChargers": "故障充电桩",
+    "somethingWentWrong": "出错了！",
+    "station": "充电桩",
+    "stationLabel": "充电桩：{value}",
+    "location": "站点：",
+    "totalKwh": "总电量 kWh：{value}",
+    "totalTime": "总时长：{value}",
+    "transactionStatus": "状态：{value}"
+  }
+}

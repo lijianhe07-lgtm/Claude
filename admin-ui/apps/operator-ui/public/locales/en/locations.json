@@ -73,7 +73,8 @@
       "online": "Online",
       "partial": "Partial",
       "offline": "Offline",
-      "noChargers": "No chargers."
+      "noChargers": "No chargers.",
+      "notConfigured": "Map is not configured."
     }
   }
 }

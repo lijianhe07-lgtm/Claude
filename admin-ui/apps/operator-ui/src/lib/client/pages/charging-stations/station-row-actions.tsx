@@ -15,8 +15,24 @@ import {
   START_TRANSACTION_PERMISSIONS,
   STOP_TRANSACTION_PERMISSIONS,
 } from '@lib/utils/permissions';
-import { useCan } from '@refinedev/core';
+import { useCan, useTranslate } from '@refinedev/core';
+import Link from 'next/link';
 import React from 'react';
+
+/** ChargeMAX: shortcut to the station's "users & configuration" tab (bind / unbind users, OCPP 1.6 configuration, delete). */
+const ManageLink = ({ station }: { station: ChargingStationDetailsDto }) => {
+  const translate = useTranslate();
+  if (!station.ocppConnectionName) return null;
+  return (
+    <Link
+      href={`/charging-stations/${encodeURIComponent(station.ocppConnectionName)}?tab=manage`}
+      className="text-sm font-medium text-primary hover:underline whitespace-nowrap"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {translate('MG.station.manage')}
+    </Link>
+  );
+};
 
 const ACTION_COLUMN_PERMISSIONS = [
   ...START_TRANSACTION_PERMISSIONS,
@@ -37,11 +53,17 @@ export const StationRowActions = ({ station }: { station: ChargingStationDetails
   }
 
   if (!station.isOnline) {
-    return <InlineNotice text={InlineNoticeText.COMMANDS_UNAVAILABLE} />;
+    return (
+      <div className="flex gap-4 w-fit items-center">
+        <ManageLink station={station} />
+        <InlineNotice text={InlineNoticeText.COMMANDS_UNAVAILABLE} />
+      </div>
+    );
   }
 
   return (
-    <div className="flex gap-4 w-fit" onClick={(e) => e.stopPropagation()}>
+    <div className="flex gap-4 w-fit items-center" onClick={(e) => e.stopPropagation()}>
+      <ManageLink station={station} />
       {canStart && <StartTransactionButton station={station} />}
       {canStop && <StopTransactionButton station={station} />}
       <ResetButton station={station} />

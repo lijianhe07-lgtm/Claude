@@ -95,38 +95,16 @@ export const AddressAutocomplete: React.FC<Props> = ({
         }
         const details = result.data;
 
-        const location = details.location;
-        const components = details.addressComponents;
-
-        const getComponent = (type: string) =>
-          components?.find((c) => c.types.includes(type))?.longText;
-
-        const getComponentShort = (type: string) =>
-          components?.find((c) => c.types.includes(type))?.shortText;
-
-        const streetNumber = getComponent('street_number') || '';
-        const route = getComponent('route') || '';
-        const streetAddress = `${streetNumber} ${route}`.trim();
-
-        const adminArea =
-          getComponent('administrative_area_level_1') ||
-          getComponent('administrative_area_level_2') ||
-          '';
-
         const fullDetails: PlaceDetails = {
-          address: streetAddress || details.formattedAddress,
-          city:
-            getComponent('locality') ||
-            getComponent('sublocality') ||
-            getComponent('administrative_area_level_2') ||
-            '',
-          state: adminArea,
-          postalCode: getComponent('postal_code') || '',
-          countryCode: getComponentShort('country') || '',
-          countryName: getComponent('country') || '',
+          address: details.streetAddress || details.formattedAddress,
+          city: details.city,
+          state: details.state,
+          postalCode: details.postalCode,
+          countryCode: details.countryCode,
+          countryName: details.countryName,
           coordinates: {
-            lat: location.latitude,
-            lng: location.longitude,
+            lat: details.location.latitude,
+            lng: details.location.longitude,
           },
         };
 

@@ -1,0 +1,80 @@
+{
+  "Locations": {
+    "Locations": "站点管理",
+    "location": "站点",
+    "noDataFound": "未找到 ID 为 {id} 的站点。",
+    "unnamedLocation": "未命名站点",
+    "noAddress": "无地址",
+    "chargingStations": "充电桩",
+    "openingHours": "营业时间",
+    "viewStations": "查看充电桩",
+    "columns": {
+      "name": "名称",
+      "address": "地址",
+      "latitude": "纬度",
+      "longitude": "经度",
+      "timeZone": "时区",
+      "parkingType": "停车场类型",
+      "facilities": "配套设施",
+      "totalStations": "充电桩数量",
+      "createdAt": "创建时间",
+      "updatedAt": "更新时间"
+    },
+    "detail": {
+      "totalChargers": "充电桩总数",
+      "imageAlt": "{name} 图片"
+    },
+    "form": {
+      "name": "名称",
+      "streetAddress": "街道地址",
+      "streetAddressRequired": "请输入街道地址",
+      "addressAutocompletePlaceholder": "输入以搜索，或在下方手动填写",
+      "city": "城市",
+      "cityPlaceholder": "例如 Berlin",
+      "stateProvinceRegion": "州 / 省 / 地区",
+      "stateProvinceRegionPlaceholder": "例如 California、Ontario、Bayern",
+      "postalCode": "邮政编码",
+      "postalCodePlaceholder": "例如 94105、SW1A 1AA、10115",
+      "country": "国家",
+      "selectCountry": "选择国家",
+      "searchCountries": "搜索国家...",
+      "latitude": "纬度",
+      "longitude": "经度",
+      "autoFilledFromAddress": "根据地址自动填写",
+      "timeZone": "时区",
+      "parkingType": "停车场类型",
+      "selectParkingType": "选择停车场类型",
+      "searchParkingTypes": "搜索停车场类型",
+      "facilities": "配套设施",
+      "selectFacilities": "选择配套设施",
+      "searchFacilities": "搜索配套设施",
+      "image": "图片",
+      "upload": "上传",
+      "uploadFailedToast": "更新站点下的充电桩失败，错误：{error}"
+    },
+    "stations": {
+      "searchChargingStation": "搜索充电桩",
+      "noChargingStationsFound": "未找到充电桩",
+      "noChargingStationsSelected": "未选择充电桩",
+      "stationId": "充电桩 ID",
+      "configuration": "配置",
+      "needsConfiguration": "待配置",
+      "modelVendor": "型号 / 厂商",
+      "needsModel": "待填写型号",
+      "needsVendor": "待填写厂商"
+    },
+    "map": {
+      "viewDetails": "查看详情",
+      "networkOverview": "网络概览",
+      "all": "全部",
+      "locations": "站点",
+      "stations": "充电桩",
+      "viewTypeDetails": "查看{type}详情",
+      "online": "在线",
+      "partial": "部分在线",
+      "offline": "离线",
+      "noChargers": "没有充电桩。",
+      "notConfigured": "地图未配置。"
+    }
+  }
+}

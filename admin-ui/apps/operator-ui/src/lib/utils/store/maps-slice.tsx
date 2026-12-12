@@ -4,28 +4,29 @@
 
 import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '@lib/utils/store/store';
+import type { MapClientConfig } from '@lib/server/actions/map/get-map-config-action';
 
 interface MapsState {
-  googleMapsApiKey: string | undefined;
+  mapConfig: MapClientConfig | undefined;
 }
 
 const initialState: MapsState = {
-  googleMapsApiKey: undefined,
+  mapConfig: undefined,
 };
 
 export const mapsSlice = createSlice({
   name: 'maps',
   initialState,
   reducers: {
-    setGoogleMapsApiKey: (state, action: PayloadAction<string>) => {
-      state.googleMapsApiKey = action.payload;
+    setMapConfig: (state, action: PayloadAction<MapClientConfig>) => {
+      state.mapConfig = action.payload;
     },
   },
 });
 
-export const getGoogleMapsApiKey = createSelector(
+export const getMapConfig = createSelector(
   (state: RootState) => state.maps,
-  (state) => state.googleMapsApiKey,
+  (state) => state.mapConfig,
 );
 
-export const { setGoogleMapsApiKey } = mapsSlice.actions;
+export const { setMapConfig } = mapsSlice.actions;

@@ -1,13 +1,6 @@
 packages:
   - "packages/types"
-  - "packages/base"
-  - "packages/dal"
-  - "packages/ocpp"
-  - "packages/ocpi"
-  - "apps/ocpp-server"
-  - "apps/ocpi-server"
   - "apps/operator-ui"
-  - "apps/mock-msp"
 
 # Single source of truth for any dependency used by more than one workspace package.
 # Reference it as `"<name>": "catalog:"` in the package.json; bump it here once.

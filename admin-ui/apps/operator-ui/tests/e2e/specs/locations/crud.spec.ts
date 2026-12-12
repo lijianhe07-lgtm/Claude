@@ -8,17 +8,15 @@ import { LocationFormPage } from '../../pages/locations/form-page';
 import { LocationDetailPage } from '../../pages/locations/detail-page';
 import { deleteLocation } from '../../fixtures/seeded-data';
 import { shortId } from '../../utils/random';
-import { blockGoogleMaps } from '../../utils/route-overrides';
+import { blockMapRequests } from '../../utils/route-overrides';
 
 test.use({ storageState: 'playwright/.auth/admin.json' });
 
 test.beforeEach(async ({ page }) => {
-  // The Locations upsert form embeds MapLocationPicker which loads the
-  // Google Maps SDK. Without a valid MAPS_E2E_KEY the SDK throws
-  // InvalidKeyMapError which the Next.js dev-mode overlay surfaces as a
-  // Console Error dialog covering the form. Blocking the SDK at the
-  // network layer keeps the rest of the form interactive.
-  await blockGoogleMaps(page);
+  // The Locations upsert form embeds MapLocationPicker (MapLibre on Amazon
+  // Location tiles). Blocking the map requests at the network layer keeps the
+  // spec independent of a real API key and the network.
+  await blockMapRequests(page);
 });
 
 test.describe('locations › CRUD', () => {

@@ -16,7 +16,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useTranslate } from '@refinedev/core';
 
-export const ThemeToggle = ({ expanded }: { expanded: boolean }) => {
+export const ThemeToggle = ({ expanded, compact }: { expanded: boolean; compact?: boolean }) => {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const translate = useTranslate();
@@ -38,17 +38,21 @@ export const ThemeToggle = ({ expanded }: { expanded: boolean }) => {
         <TooltipTrigger asChild>
           <Button
             size={expanded ? 'default' : 'icon'}
+            variant={compact ? 'ghost' : 'default'}
+            aria-label={translate('menu.themes.mode')}
             className={
-              theme === 'light'
-                ? 'bg-(--light-mode) text-(--light-mode-foreground) hover:bg-(--light-mode-foreground) hover:text-(--light-mode)'
-                : 'bg-(--dark-mode) text-(--dark-mode-foreground) hover:bg-(--dark-mode-foreground) hover:text-(--dark-mode)'
+              compact
+                ? 'size-8 text-muted-foreground'
+                : theme === 'light'
+                  ? 'bg-(--light-mode) text-(--light-mode-foreground) hover:bg-(--light-mode-foreground) hover:text-(--light-mode)'
+                  : 'bg-(--dark-mode) text-(--dark-mode-foreground) hover:bg-(--dark-mode-foreground) hover:text-(--dark-mode)'
             }
             onClick={onToggleTheme}
           >
             {theme === 'light' ? (
-              <Sun className={sidebarIconSize} />
+              <Sun className={compact ? 'size-4' : sidebarIconSize} />
             ) : (
-              <Moon className={sidebarIconSize} />
+              <Moon className={compact ? 'size-4' : sidebarIconSize} />
             )}
             {expanded && (
               <span>

@@ -87,6 +87,7 @@ export function Providers({
               resources={resources}
               options={{
                 warnWhenUnsavedChanges: true,
+                disableTelemetry: true,
                 projectId: '6ZV3T4-Lyy7B3-Dr5Uhd',
                 liveMode: 'auto',
                 reactQuery: {

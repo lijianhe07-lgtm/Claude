@@ -1,0 +1,325 @@
+{
+  "Common": {
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "create": "新建",
+    "edit": "编辑",
+    "clear": "清除",
+    "search": "搜索",
+    "searchOptions": "搜索选项",
+    "searchColumns": "搜索列",
+    "export": "导出",
+    "refresh": "刷新",
+    "close": "关闭",
+    "confirm": "确认",
+    "back": "返回",
+    "add": "添加",
+    "remove": "移除",
+    "ok": "确定",
+    "submit": "提交",
+    "apply": "应用",
+    "reset": "重置",
+    "loading": "加载中",
+    "loadingEllipsis": "加载中...",
+    "yes": "是",
+    "no": "否",
+    "actions": "操作",
+    "status": "状态",
+    "online": "在线",
+    "offline": "离线",
+    "active": "启用",
+    "inactive": "停用",
+    "unknown": "未知",
+    "time": "时间",
+    "copiedToClipboard": "已复制到剪贴板。",
+    "copiedValueToClipboard": "已复制 {value} 到剪贴板。",
+    "enabled": "已启用",
+    "disabled": "已禁用",
+    "noResults": "未找到结果",
+    "noDataFound": "暂无数据",
+    "nothingFound": "未找到任何内容。",
+    "error": "错误",
+    "success": "成功",
+    "select": "选择",
+    "selectItem": "选择项目",
+    "selectOption": "请选择",
+    "selectOptions": "请选择...",
+    "selected": "已选",
+    "openMenu": "打开菜单",
+    "filters": "筛选",
+    "activeFilters": "当前筛选条件",
+    "addFilter": "添加筛选条件",
+    "addFilterButton": "添加筛选",
+    "clearAll": "全部清除",
+    "searchField": "搜索{field}…",
+    "atMost": "不超过 {value}",
+    "after": "晚于 {value}",
+    "rowsSelected": "已选择 {selected} / {total} 行。",
+    "pageOf": "第 {page} 页，共 {total} 页",
+    "pickDateRange": "选择日期范围",
+    "startTypingAddress": "输入地址开始搜索...",
+    "useValue": "使用“{value}”",
+    "removeFilter": "移除筛选条件：{field}"
+  },
+  "filters": {
+    "valueOrLess": "{unit}及以下",
+    "previewText": "“{label}”包含“{value}”",
+    "previewNumber": "“{label}”不超过 {value}",
+    "previewDate": "“{label}”在{preset}内",
+    "previewEnum": "“{label}”为 {value}",
+    "previewYes": "“{label}”为是",
+    "previewNo": "“{label}”为否"
+  },
+  "filterPresets": {
+    "today": "今天",
+    "last7Days": "最近 7 天",
+    "last30Days": "最近 30 天",
+    "last3Months": "最近 3 个月",
+    "thisYear": "今年"
+  },
+  "openingHours": {
+    "title": "营业时间",
+    "twentyFourSeven": "全天候开放",
+    "twentyFourSevenDescription": "该站点每周 7 天、每天 24 小时开放",
+    "regularHours": "常规营业时间",
+    "noRegularHours": "未设置常规营业时间",
+    "exceptionalOpenings": "特殊开放日",
+    "exceptionalClosings": "特殊关闭日",
+    "specialOpening": "特殊开放",
+    "closed": "关闭",
+    "form": {
+      "addHours": "添加时段",
+      "addOpening": "添加开放日",
+      "addClosing": "添加关闭日",
+      "selectDay": "选择星期",
+      "exceptionalOpeningsDescription": "站点额外开放的特殊日期",
+      "exceptionalClosingsDescription": "站点临时关闭的特殊日期",
+      "removeTimeSlot": "移除该时段？",
+      "removeTimeSlotConfirm": "确定要移除这个时段吗？",
+      "removeOpening": "移除该特殊开放日？",
+      "removeOpeningConfirm": "确定要移除这个特殊开放日吗？",
+      "removeClosing": "移除该特殊关闭日？",
+      "removeClosingConfirm": "确定要移除这个特殊关闭日吗？"
+    },
+    "weekdays": {
+      "monday": "星期一",
+      "tuesday": "星期二",
+      "wednesday": "星期三",
+      "thursday": "星期四",
+      "friday": "星期五",
+      "saturday": "星期六",
+      "sunday": "星期日"
+    }
+  },
+  "pages": {
+    "login": {
+      "title": "登录管理后台",
+      "description": "请输入账号和密码",
+      "signin": "登录",
+      "signingIn": "正在登录...",
+      "signup": "注册",
+      "divider": "或",
+      "invalidCredentials": "邮箱或密码错误",
+      "fields": {
+        "email": "邮箱",
+        "password": "密码",
+        "role": "角色"
+      },
+      "placeholders": {
+        "email": "admin@example.com",
+        "password": "请输入密码"
+      },
+      "errors": {
+        "validEmail": "邮箱格式不正确",
+        "requiredEmail": "请输入邮箱",
+        "requiredPassword": "请输入密码"
+      },
+      "buttons": {
+        "submit": "登录",
+        "forgotPassword": "忘记密码？",
+        "noAccount": "还没有账号？",
+        "rememberMe": "记住我"
+      },
+      "localDevNotice": "当前以本地开发模式运行，仅供开发使用。"
+    },
+    "forgotPassword": {
+      "title": "忘记密码？",
+      "fields": {
+        "email": "邮箱"
+      },
+      "errors": {
+        "validEmail": "邮箱格式不正确",
+        "requiredEmail": "请输入邮箱"
+      },
+      "buttons": {
+        "submit": "发送重置说明"
+      }
+    },
+    "register": {
+      "title": "注册账号",
+      "fields": {
+        "email": "邮箱",
+        "password": "密码"
+      },
+      "errors": {
+        "validEmail": "邮箱格式不正确",
+        "requiredEmail": "请输入邮箱",
+        "requiredPassword": "请输入密码"
+      },
+      "buttons": {
+        "submit": "注册",
+        "haveAccount": "已有账号？"
+      }
+    },
+    "updatePassword": {
+      "title": "修改密码",
+      "fields": {
+        "password": "新密码",
+        "confirmPassword": "确认新密码"
+      },
+      "errors": {
+        "confirmPasswordNotMatch": "两次输入的密码不一致",
+        "requiredPassword": "请输入密码",
+        "requiredConfirmPassword": "请再次输入密码"
+      },
+      "buttons": {
+        "submit": "更新"
+      }
+    },
+    "error": {
+      "info": "可能忘记给 {resource} 资源添加 {action} 组件。",
+      "title": "页面不存在。",
+      "description": "您访问的页面不存在。",
+      "404": "抱歉，您访问的页面不存在。",
+      "resource404": "请确认已创建 {resource} 资源。",
+      "backHome": "返回首页"
+    },
+    "redirectingToLogin": "正在跳转到登录页...",
+    "checkingAuth": "正在验证登录状态...",
+    "redirectingToKeycloak": "正在跳转到 Keycloak...",
+    "redirectingToKeycloakLogin": "正在跳转到 Keycloak 登录页..."
+  },
+  "actions": {
+    "create": "新建",
+    "delete": "删除",
+    "edit": "编辑",
+    "list": "列表",
+    "show": "查看"
+  },
+  "buttons": {
+    "add": "添加",
+    "cancel": "取消",
+    "clear": "清除",
+    "clone": "复制",
+    "columns": "列",
+    "confirm": "确定吗？",
+    "confirmText": "确认",
+    "create": "新建",
+    "delete": "删除",
+    "download": "下载",
+    "edit": "编辑",
+    "exportToCsv": "导出 CSV",
+    "filter": "筛选",
+    "import": "导入",
+    "logout": "退出登录",
+    "notAccessTitle": "您没有权限访问该资源。",
+    "ok": "确定",
+    "refresh": "刷新",
+    "save": "保存",
+    "saving": "正在保存...",
+    "show": "查看",
+    "submit": "提交",
+    "undo": "撤销",
+    "upload": "上传"
+  },
+  "warnWhenUnsavedChanges": "有未保存的更改，确定要离开吗？",
+  "notifications": {
+    "success": "操作成功",
+    "error": "错误（状态码：{statusCode}）",
+    "undoable": "可在 {seconds} 秒内撤销",
+    "createSuccess": "已成功创建{resource}",
+    "createError": "创建{resource}时出错（状态码：{statusCode}）",
+    "deleteSuccess": "已成功删除{resource}",
+    "deleteError": "删除{resource}时出错（状态码：{statusCode}）",
+    "editSuccess": "已成功修改{resource}",
+    "editError": "修改{resource}时出错（状态码：{statusCode}）",
+    "importProgress": "正在导入：{processed}/{total}"
+  },
+  "notificationProvider": {
+    "notAllowed": "不允许",
+    "missingRequiredParameter": "缺少必填参数：{parameter}",
+    "noPermission": "您没有权限访问该资源。",
+    "contactAdministrator": "如有疑问，请联系管理员。"
+  },
+  "messages": {
+    "requestSuccessful": "请求成功 {payload}",
+    "requestFailed": "请求失败",
+    "noSuccessfulResponse": "请求未收到成功响应。",
+    "requestFailedWithMessage": "请求失败：{message}"
+  },
+  "auth": {
+    "loginFailed": "登录失败"
+  },
+  "confirmDialog": {
+    "title": "确定吗？",
+    "description": "此操作无法撤销。"
+  },
+  "accessDenied": "无权访问",
+  "imageUploadFailed": "图片上传失败。",
+  "loading": "加载中",
+  "noDataFound": "暂无数据",
+  "somethingWentWrong": "出错了。",
+  "loggedOut": "已退出登录，正在跳转到登录页...",
+  "tags": {
+    "clone": "复制"
+  },
+  "table": {
+    "actions": "操作",
+    "bulkActions": "批量操作",
+    "clearFilters": "清除筛选",
+    "noResultsFound": "未找到结果",
+    "selectAll": "全选",
+    "selected": "已选",
+    "toggleColumns": "显示/隐藏列",
+    "resetColumns": "重置列"
+  },
+  "dialogs": {
+    "areYouSure": "确定吗？",
+    "thisActionCannotBeUndone": "此操作无法撤销。"
+  },
+  "placeholders": {
+    "search": "搜索",
+    "select": "选择"
+  },
+  "pagination": {
+    "buttons": {
+      "goToFirstPage": "第一页",
+      "goToNextPage": "下一页",
+      "goToPreviousPage": "上一页",
+      "goToLastPage": "最后一页"
+    },
+    "rowsPerPage": "每页行数"
+  },
+  "menu": {
+    "overview": "总览",
+    "help": "帮助",
+    "language": "语言",
+    "expandSidebar": "展开侧边栏",
+    "collapseSidebar": "收起侧边栏",
+    "groups": {
+      "monitoring": "运行监控",
+      "devices": "设备管理",
+      "chargemax": "App 运营",
+      "system": "系统管理",
+      "business": "业务管理",
+      "roaming": "漫游互联"
+    },
+    "themes": {
+      "changeTo": "切换为",
+      "dark": "深色",
+      "light": "浅色",
+      "mode": "模式"
+    }
+  }
+}

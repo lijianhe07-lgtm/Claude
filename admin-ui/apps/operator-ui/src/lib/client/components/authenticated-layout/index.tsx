@@ -4,7 +4,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { MainMenu, MenuSection } from '@lib/client/components/main-menu/main-menu';
+import {
+  MainMenu,
+  MenuSection,
+  SIDEBAR_NARROW_QUERY,
+} from '@lib/client/components/main-menu/main-menu';
+import { cn } from '@lib/utils/cn';
 import { ConnectionModal } from '@lib/client/components/modals/shared/connection-modal/connection-modal';
 import AppModal from '@lib/client/components/modals';
 import { useIsAuthenticated, useTranslate, useGetIdentity } from '@refinedev/core';
@@ -13,6 +18,31 @@ import type { KeycloakUserIdentity } from '@lib/providers/auth-provider/keycloak
 import { Loader2 } from 'lucide-react';
 import { heading2Style } from '@lib/client/styles/page';
 import { HeaderBanner } from '@lib/client/components/ui/header-banner';
+import { signOut } from 'next-auth/react';
+import { MgSessionProvider, SECTION_PERM, useMgSession } from '@lib/client/mg/session';
+
+/**
+ * Keeps an account out of the pages it has no permission for (the menu hides them, this covers typed URLs).
+ * The data itself is protected on the server; this only avoids showing an empty or broken page.
+ */
+function MgRouteGuard({ section, children }: { section: string; children: React.ReactNode }) {
+  const { me, loading, error, can, landing } = useMgSession();
+  const router = useRouter();
+  const guarded = section in SECTION_PERM;
+  const allowed = !guarded || can(section);
+  useEffect(() => {
+    if (error === 'account_disabled') signOut({ callbackUrl: '/login' });
+    else if (!loading && me && !allowed) router.replace(landing());
+  }, [error, loading, me, allowed, landing, router]);
+  if (error === 'account_disabled' || (guarded && (loading || (me && !allowed)))) {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center">
+        <Loader2 className="size-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+  return <>{children}</>;
+}
 
 type AuthenticatedLayoutProps = {
   children: React.ReactNode;
@@ -29,6 +59,12 @@ export default function AuthenticatedLayout({
   const router = useRouter();
   const translate = useTranslate();
   const [showFirstLoginModal, setShowFirstLoginModal] = useState(false);
+  // The sidebar is expanded by default on every visit (the state is deliberately not persisted).
+  // Only narrow screens start collapsed, because there the expanded sidebar covers the page.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia(SIDEBAR_NARROW_QUERY).matches) setSidebarCollapsed(true);
+  }, []);
 
   const { data, isLoading } = useIsAuthenticated();
   const { data: identity } = useGetIdentity<KeycloakUserIdentity>();
@@ -90,28 +126,39 @@ export default function AuthenticatedLayout({
   }
 
   return (
-    <div className="relative">
-      <div className="min-h-screen ml-20 bg-cover bg-[url(/gradient.svg)] dark:bg-[url(/gradient-dark.svg)]">
-        <MainMenu activeSection={activeSection as MenuSection} />
-        <div className="flex flex-col min-w-0">
-          <AppModal />
-          <main className={`content-container ${routeClassName}`}>
-            <div className="content-outer-wrap">
-              <div className="content-inner-wrap">
-                <>
-                  <HeaderBanner />
-                  {children}
-                </>
+    <MgSessionProvider>
+      <div className="relative">
+        <div
+          className={cn(
+            'min-h-screen ml-20 transition-[margin] duration-300 bg-cover bg-[url(/gradient.svg)] dark:bg-[url(/gradient-dark.svg)]',
+            !sidebarCollapsed && 'lg:ml-[272px]',
+          )}
+        >
+          <MainMenu
+            activeSection={activeSection as MenuSection}
+            collapsed={sidebarCollapsed}
+            onCollapsedChange={setSidebarCollapsed}
+          />
+          <div className="flex flex-col min-w-0">
+            <AppModal />
+            <main className={`content-container ${routeClassName}`}>
+              <div className="content-outer-wrap">
+                <div className="content-inner-wrap">
+                  <>
+                    <HeaderBanner />
+                    <MgRouteGuard section={activeSection}>{children}</MgRouteGuard>
+                  </>
+                </div>
               </div>
-            </div>
-          </main>
+            </main>
+          </div>
         </div>
+        <ConnectionModal
+          open={showFirstLoginModal}
+          onClose={handleFirstLoginModalClose}
+          isFirstLogin={true}
+        />
       </div>
-      <ConnectionModal
-        open={showFirstLoginModal}
-        onClose={handleFirstLoginModalClose}
-        isFirstLogin={true}
-      />
-    </div>
+    </MgSessionProvider>
   );
 }

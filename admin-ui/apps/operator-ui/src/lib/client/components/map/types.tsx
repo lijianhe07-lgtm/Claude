@@ -7,8 +7,13 @@ import type { LocationDto } from '@citrineos/types';
 import type { GeoPoint } from '@lib/utils/geo-point';
 import type { ReactNode } from 'react';
 
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
 export interface MapMarkerData {
-  position: google.maps.LatLngLiteral;
+  position: LatLng;
   identifier: string;
   type: 'station' | 'location' | 'mixed';
   locationId?: string;
@@ -18,7 +23,7 @@ export interface MapMarkerData {
 }
 
 export interface BaseMapMarkerProps {
-  position: google.maps.LatLngLiteral;
+  position: LatLng;
   identifier: string;
   reactContent?: ReactNode;
   onClick?: (id: string, type: 'station' | 'location' | 'mixed') => void;
@@ -45,7 +50,7 @@ export type MapMarkerProps = StationMapMarkerProps | LocationMapMarkerProps | Cl
 
 export interface MapProps {
   locations?: LocationDto[];
-  defaultCenter?: google.maps.LatLngLiteral;
+  defaultCenter?: LatLng;
   zoom?: number;
   onMarkerClick?: (id: string, type: 'station' | 'location' | 'mixed') => void;
   selectedMarkerId?: string;
@@ -54,7 +59,7 @@ export interface MapProps {
 
 export interface LocationPickerMapProps {
   point?: GeoPoint;
-  defaultCenter?: google.maps.LatLngLiteral;
+  defaultCenter?: LatLng;
   zoom?: number;
   onLocationSelect: (point: GeoPoint) => void;
 }
