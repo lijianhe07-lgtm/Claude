@@ -12,7 +12,7 @@ import { sidebarIconSize } from '@lib/client/styles/icon';
 import { toast } from 'sonner';
 import { useTranslate } from '@refinedev/core';
 
-export const LogoutButton = ({ expanded }: { expanded: boolean }) => {
+export const LogoutButton = ({ expanded, compact }: { expanded: boolean; compact?: boolean }) => {
   const router = useRouter();
   const translate = useTranslate();
 
@@ -23,8 +23,15 @@ export const LogoutButton = ({ expanded }: { expanded: boolean }) => {
     });
   };
   return (
-    <Button size={expanded ? 'default' : 'icon'} variant="ghost" onClick={logout}>
-      <LogOut className={sidebarIconSize} />
+    <Button
+      size={expanded ? 'default' : 'icon'}
+      variant="ghost"
+      onClick={logout}
+      title={translate('buttons.logout')}
+      aria-label={translate('buttons.logout')}
+      className={compact ? 'size-8 text-muted-foreground' : undefined}
+    >
+      <LogOut className={compact ? 'size-4' : sidebarIconSize} />
       {expanded && <span>{translate('buttons.logout')}</span>}
     </Button>
   );

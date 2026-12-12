@@ -25,7 +25,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 
-export const LocaleSwitcher = ({ expanded }: { expanded: boolean }) => {
+export const LocaleSwitcher = ({ expanded, compact }: { expanded: boolean; compact?: boolean }) => {
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations('menu');
@@ -51,8 +51,9 @@ export const LocaleSwitcher = ({ expanded }: { expanded: boolean }) => {
                 size={expanded ? 'default' : 'icon'}
                 variant="ghost"
                 aria-label={t('language')}
+                className={compact ? 'size-8 text-muted-foreground' : undefined}
               >
-                <Languages className={sidebarIconSize} />
+                <Languages className={compact ? 'size-4' : sidebarIconSize} />
                 {expanded && <span>{currentLabel}</span>}
               </Button>
             </DropdownMenuTrigger>

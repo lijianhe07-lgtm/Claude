@@ -99,20 +99,20 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       key: `/${MenuSection.OVERVIEW}`,
       group: 'monitoring',
       label: translate('menu.overview'),
-      icon: <Home className={sidebarIconSize} />,
+      icon: <Home className="size-5" />,
     },
     {
       key: `/${MenuSection.NETWORK_ALERTS}`,
       group: 'monitoring',
       label: translate('NetworkAlerts.NetworkAlerts'),
-      icon: <TriangleAlert className={sidebarIconSize} />,
+      icon: <TriangleAlert className="size-5" />,
     },
     {
       key: `/${MenuSection.TRANSACTIONS}`,
       group: 'monitoring',
       resource: ResourceType.TRANSACTIONS,
       label: translate('Transactions.Transactions'),
-      icon: <ArrowLeftRight className={sidebarIconSize} />,
+      icon: <ArrowLeftRight className="size-5" />,
     },
     // Devices
     {
@@ -120,52 +120,52 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       group: 'devices',
       resource: ResourceType.CHARGING_STATIONS,
       label: translate('ChargingStations.ChargingStations'),
-      icon: <EvCharger className={sidebarIconSize} />,
+      icon: <EvCharger className="size-5" />,
     },
     {
       key: `/${MenuSection.LOCATIONS}`,
       group: 'devices',
       resource: ResourceType.LOCATIONS,
       label: translate('Locations.Locations'),
-      icon: <MapPin className={sidebarIconSize} />,
+      icon: <MapPin className="size-5" />,
     },
     {
       key: `/${MenuSection.AUTHORIZATIONS}`,
       group: 'devices',
       resource: ResourceType.AUTHORIZATIONS,
       label: translate('Authorizations.Authorizations'),
-      icon: <Clipboard className={sidebarIconSize} />,
+      icon: <Clipboard className="size-5" />,
     },
     // ChargeMAX business
     {
       key: `/${MenuSection.SN}`,
       group: 'chargemax',
       label: translate('MG.menu.sn'),
-      icon: <ScanBarcode className={sidebarIconSize} />,
+      icon: <ScanBarcode className="size-5" />,
     },
     {
       key: `/${MenuSection.BINDINGS}`,
       group: 'chargemax',
       label: translate('MG.menu.bindings'),
-      icon: <Link2 className={sidebarIconSize} />,
+      icon: <Link2 className="size-5" />,
     },
     {
       key: `/${MenuSection.FIRMWARE}`,
       group: 'chargemax',
       label: translate('MG.menu.firmware'),
-      icon: <CircleFadingArrowUp className={sidebarIconSize} />,
+      icon: <CircleFadingArrowUp className="size-5" />,
     },
     {
       key: `/${MenuSection.APP_USERS}`,
       group: 'chargemax',
       label: translate('MG.menu.appUsers'),
-      icon: <Smartphone className={sidebarIconSize} />,
+      icon: <Smartphone className="size-5" />,
     },
     {
       key: `/${MenuSection.OP_LOG}`,
       group: 'chargemax',
       label: translate('MG.menu.opLog'),
-      icon: <History className={sidebarIconSize} />,
+      icon: <History className="size-5" />,
     },
     // Business
     {
@@ -173,7 +173,7 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       group: 'business',
       resource: ResourceType.TARIFFS,
       label: translate('Tariffs.Tariffs'),
-      icon: <Receipt className={sidebarIconSize} />,
+      icon: <Receipt className="size-5" />,
     },
     // Roaming (OCPI)
     {
@@ -181,7 +181,7 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
       group: 'roaming',
       resource: ResourceType.PARTNERS,
       label: translate('TenantPartners.TenantPartners'),
-      icon: <Users className={sidebarIconSize} />,
+      icon: <Users className="size-5" />,
     },
   ].filter((item) => !config.hiddenMenus.includes(item.key.slice(1))) as MenuItem[];
 
@@ -200,18 +200,19 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
         ref={menuRef}
       >
         {/* Logo Section */}
-        <div className="min-h-[130px] flex items-center justify-center px-4">
+        <div className="min-h-[84px] flex items-center justify-center px-4">
           <Logo collapsed={collapsed} />
         </div>
 
         {/* Main Navigation */}
-        <nav className="flex-1 overflow-y-auto py-2">
+        {/* Scrolls when the window is very short, but never shows a scrollbar. */}
+        <nav className="flex-1 min-h-0 overflow-y-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {menuResolved &&
             MENU_GROUPS.map((group, groupIndex) => {
               const groupItems = mainMenuItems.filter((item) => item.group === group);
               if (groupItems.length === 0) return null;
               return (
-                <div key={group} className={cn(groupIndex > 0 && 'mt-3')}>
+                <div key={group} className={cn(groupIndex > 0 && 'mt-2')}>
                   {collapsed ? (
                     groupIndex > 0 && <div className="mx-5 mb-3 border-t border-border" />
                   ) : (
@@ -219,7 +220,7 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
                       {translate(`menu.groups.${group}`)}
                     </div>
                   )}
-                  <ul className="space-y-1 px-3">
+                  <ul className="space-y-0.5 px-3">
                     {groupItems.map((item) => {
                       const isActive = `/${activeSection}` === item.key;
                       return (
@@ -227,7 +228,7 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
                           <Link
                             href={item.key}
                             className={cn(
-                              'flex items-center gap-3 px-3 py-3 rounded-md transition-colors text-sm',
+                              'flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-sm',
                               'hover:bg-accent hover:text-accent-foreground',
                               isActive
                                 ? 'bg-accent text-accent-foreground font-medium'
@@ -248,26 +249,33 @@ export const MainMenu = ({ activeSection, collapsed, onCollapsedChange }: MainMe
             })}
         </nav>
 
-        {/* Bottom Menu - Help Link */}
-        <div className="border-t border-border p-3 flex flex-col gap-2 items-center">
-          <ThemeToggle expanded={!collapsed} />
-          <LocaleSwitcher expanded={!collapsed} />
+        {/* Bottom tools: small icon buttons in one row (stacked when the sidebar is collapsed) */}
+        <div
+          className={cn(
+            'border-t border-border px-3 py-2 flex items-center justify-center gap-1',
+            collapsed && 'flex-col',
+          )}
+        >
+          <ThemeToggle expanded={false} compact />
+          <LocaleSwitcher expanded={false} compact />
           <Button
             variant="ghost"
+            size="icon"
+            className="size-8 text-muted-foreground"
             onClick={() => setIsHelpOpen(true)}
             title={translate('menu.help')}
+            aria-label={translate('menu.help')}
           >
-            <HelpCircle className={sidebarIconSize} />
-            {!collapsed && <span>{translate('menu.help')}</span>}
+            <HelpCircle className="size-4" />
           </Button>
-          <LogoutButton expanded={!collapsed} />
+          <LogoutButton expanded={false} compact />
         </div>
 
         {/* Collapse Toggle */}
         <Button
           variant="link"
           onClick={() => setCollapsed(!collapsed)}
-          className="absolute top-0 right-0 transform translate-x-1/2 translate-y-[110px] size-8 bg-card text-accent-foreground border-transparent rounded-full shadow-md"
+          className="absolute top-0 right-0 transform translate-x-1/2 translate-y-[68px] size-8 bg-card text-accent-foreground border-transparent rounded-full shadow-md"
           aria-label={
             collapsed ? translate('menu.expandSidebar') : translate('menu.collapseSidebar')
           }

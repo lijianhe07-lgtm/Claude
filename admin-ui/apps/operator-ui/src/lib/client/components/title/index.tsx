@@ -23,7 +23,7 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
       style={{
         position: 'relative',
         width: '100%',
-        height: 130,
+        height: 84,
         display: 'flex',
         alignItems: 'center',
       }}
@@ -40,7 +40,7 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
         }}
         style={{
           position: 'absolute',
-          height: 72,
+          height: 64,
         }}
       />
       {!collapsed && (
@@ -48,7 +48,7 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
           style={{
             position: 'relative',
             width: '80%',
-            height: 56,
+            height: 44,
             margin: '0 auto',
           }}
         >
